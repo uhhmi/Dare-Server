@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+*.log
+
+# --- Django ---
+db.sqlite3
+media/
+staticfiles/
+db.sqlite3.backup
+*.sqlite3
+
+# --- Virtual envs ---
+venv/
+.env
+.env.*
+
+# --- Tests ---
+tests/
+*/tests/
+*.cover
+.coverage
+htmlcov/
+pytest_cache/
+test-results/
+
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Render / Temporary ---
+tmp/
+.cache/
+*.bak

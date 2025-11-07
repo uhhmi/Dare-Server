@@ -1,0 +1,22 @@
+# .ruff.toml
+line-length = 120
+target-version = "py312"
+
+[lint]
+# Enable general Python and style rules
+select = ["E", "F"]
+
+# Ignore docstring-related rules (same idea as pylint C0114, C0115, C0116)
+ignore = [
+    "D100",  # Missing docstring in public module
+
+    "D102",  # Missing docstring in public method
+    "D103",  # Missing docstring in public function
+    "D104",  # Missing docstring in public package
+    "D105",  # Missing docstring in magic method
+    "D107",  # Missing docstring in __init__
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
