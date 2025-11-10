@@ -21,12 +21,16 @@ venv/
 
 # --- Tests ---
 tests/
-*/tests/
+book/tests/
+comments/tests/
+users/tests/
+
 *.cover
 .coverage
 htmlcov/
 pytest_cache/
 test-results/
+pytest.ini
 
 
 # --- Editors / OS ---
@@ -39,3 +43,5 @@ Thumbs.db
 tmp/
 .cache/
 *.bak
+
+all.txt

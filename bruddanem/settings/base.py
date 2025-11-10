@@ -13,30 +13,15 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-
-load_dotenv()
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_URL = "https://127.0.0.1:8000"
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8000")
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get("SECRET_KEY")
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DEBUG") == "True"
-
-ALLOWED_HOSTS = [
-    '127.0.0.1',
-    'localhost',
-    '127.0.0.1:8000',
-    'localhost:8000',
-]
-
 
 # Application definition
 
@@ -62,6 +47,8 @@ INSTALLED_APPS = [
 ]
 
 AUTH_USER_MODEL = "users.DareUser"
+
+ROOT_URLCONF = 'bruddanem.urls'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -102,12 +89,7 @@ WSGI_APPLICATION = 'bruddanem.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+
 
 
 # Password validation
@@ -154,6 +136,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR / "media")
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',  # simple for now
+    }
+}
+
 REST_FRAMEWORK = {
     # Use Django's standard `django.contrib.auth` permissions,
     # or allow read-only access for unauthenticated users.
@@ -164,7 +152,21 @@ REST_FRAMEWORK = {
         # django-oauth-toolkit >= 1.0.0
         'oauth2_provider.contrib.rest_framework.OAuth2Authentication',  
         'drf_social_oauth2.authentication.SocialAuthentication',
-    ]
+    ],
+    'DEFAULT_THROTTLE_CLASSES': [
+        'bruddanem.throttles.AnonBurstRateThrottle',
+        'bruddanem.throttles.AnonSustainedRateThrottle',
+        'bruddanem.throttles.UserBurstRateThrottle',
+        'bruddanem.throttles.UserSustainedRateThrottle',
+        'rest_framework.throttling.ScopedRateThrottle'
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon_burst': '30/min',
+        'anon_sustained': '1000/day',
+        'user_burst': '100/min',
+        'user_sustained': '2000/day',
+        'user': '3/min'
+    }
 }
 
 AUTHENTICATION_BACKENDS = [
@@ -208,9 +210,4 @@ SOCIAL_AUTH_FACEBOOK_PROFILE_EXTRA_PARAMS = {
 
 # Optionally allow credentials (cookies) to be sent
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOWED_ORIGINS = [
-    "https://localhost:5173",
-    "http://localhost:5173",
-    "https://127.0.0.1:5173",
-    "http://127.0.0.1:5173",
-]
+

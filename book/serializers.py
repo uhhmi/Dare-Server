@@ -13,11 +13,11 @@ User = get_user_model()
 class GenreSimpleSerializer (serializers.ModelSerializer):
     class Meta:
         model = Genre
-        fields = ("id", "name", "slug", "is_active")
+        fields = ("id", "name", "picture", "slug", "is_active")
 
 class GenreDetailSerializer (serializers.ModelSerializer):
     class Meta:
-        model = Genre
+        model = Genre 
         fields = "__all__"
 
 class LanguageSerializer (serializers.ModelSerializer):
@@ -25,12 +25,22 @@ class LanguageSerializer (serializers.ModelSerializer):
         model = Language
         fields = "__all__"
 
+class AuthorSimpleSerializer (serializers.ModelSerializer):
+    class Meta:
+        model = Author
+        fields = ("id", "author", "picture", "slug", "birth_date", "death_date")
+
 class AuthorSerializer (serializers.ModelSerializer):
     notable_genres = GenreSimpleSerializer(many=True)
 
     class Meta:
         model = Author
         fields = "__all__"
+
+# class BookSimpleSerializer (serializers.ModelSerializer):
+#     class Meta:
+#         model = Book
+#         fields = ("title", "cover", "release", "slug")
 
 class BookSerializer (serializers.ModelSerializer):
     """No extra logic, but here are called the models with which this model maintain relationship"""

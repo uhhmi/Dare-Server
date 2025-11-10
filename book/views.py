@@ -4,16 +4,15 @@ from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView, DestroyAPIView
-from rest_framework.permissions import AllowAny
 from users.authentications import CookieOAuth2Authentication, SoftCookieOAuth2Authentication
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
-from .serializers import BookSerializer, GenreDetailSerializer, AuthorSerializer, CollectedBookSerializer
+from .serializers import (BookSerializer, GenreSimpleSerializer, GenreDetailSerializer, 
+                          AuthorSimpleSerializer, AuthorSerializer, CollectedBookSerializer)
 from .models import Book, Genre, Author, CollectedBook
 
 class ListView (ListAPIView):
     """ Listing instances of the Pdf model"""
-    permission_classes = [AllowAny]
     authentication_classes = [SoftCookieOAuth2Authentication]
     queryset = Book.objects.none()
     serializer_class = BookSerializer
@@ -25,9 +24,9 @@ class ListView (ListAPIView):
 
 class BookView (RetrieveAPIView):
     """ Single Book endpoint """
+    authentication_classes = [SoftCookieOAuth2Authentication]
     queryset = Book.objects.all()
     serializer_class = BookSerializer
-    authentication_classes = [SoftCookieOAuth2Authentication]
     lookup_field = "slug"
 
     def get_serializer_context(self):
@@ -38,7 +37,7 @@ class BookView (RetrieveAPIView):
 
 class GenreView (RetrieveAPIView):
     """ Single Cateogry endpoint """
-    queryset = Genre.objects.all()
+    queryset = Genre.objects.exclude(id=24)
     serializer_class = GenreDetailSerializer
     lookup_field = "slug"
 
@@ -48,7 +47,7 @@ class GenresListView (ListAPIView):
     serializer_class= GenreDetailSerializer
 
     def get_queryset(self):
-        queryset = Genre.objects.all()
+        queryset = Genre.objects.exclude(id=24)
         limit = self.kwargs.get("limit")
 
         if limit and limit > 0:
@@ -57,34 +56,63 @@ class GenresListView (ListAPIView):
         return queryset
 
 class SearchListView(ListAPIView):
-    """ View getter of instance for a search view """
-    serializer_class = BookSerializer
+    """ 
+        Global search view: books, authors, and genres 
+        search variant display all togethers.
+    """
     authentication_classes = [SoftCookieOAuth2Authentication]
+    serializer_class = BookSerializer
+    queryset = Book.objects.none()
 
-    def get_queryset(self):
-        queryset = Book.objects.all()
-        title = self.request.query_params.get("title")
+    def list(self, *args, **kwargs): 
+        search = self.request.query_params.get("search")
         genres = self.request.query_params.getlist("genre")
+        author = self.request.query_params.get("author")
 
-        if title:
-            queryset = queryset.filter(title__icontains=title)
+        simple = self.request.query_params.get("simple") in ["1", "true", "True"]
 
+        ctx = self.get_serializer_context()
+
+        results = {
+            "books": [],
+            "authors": [],
+            "genres": []
+        }
+
+        # If request comes from any search bar
+        if search:
+            book_qs = Book.objects.filter(title__icontains=search)
+            results["books"] = BookSerializer(book_qs, many=True, context=ctx).data
+
+            if not simple:
+                author_qs = Author.objects.filter(author__icontains=search)
+                genre_qs = Genre.objects.filter(name__icontains=search)
+
+                results["authors"] = AuthorSimpleSerializer(author_qs, many=True, context=ctx).data
+                results["genres"] = GenreSimpleSerializer(genre_qs, many=True, context=ctx).data
+            
+            return Response(results)
+        
+        # If request comes from Collect option genres or Specific Genre page
         elif genres:
             if len(genres) > 3:
                 raise ValidationError("Maximum 3 genres allowed")
-
+            
             query = Q()
             for genre in genres:
                 query |= Q(genres__slug__iexact=genre)
 
-            queryset = queryset.filter(query).distinct()
+            book_qs = Book.objects.filter(query).distinct()
+            results["books"] = BookSerializer(book_qs, many=True, context=self.get_serializer_context()).data
+            
+            return Response(results)
+        
+        # If request comes from Author page
+        elif author:
+            book_qs = Book.objects.filter(author__author__exact=author)
+            results["books"] = BookSerializer(book_qs, many=True, context=self.get_serializer_context()).data
 
-        else:
-            author = self.request.query_params.get("author")
-            if author:
-                queryset = queryset.filter(author__author__exact=author)
-
-        return queryset
+            return Response(results)
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
@@ -94,8 +122,8 @@ class SearchListView(ListAPIView):
 
 class CollectionView (CreateAPIView):
     """ Organize a collection of books based on what the user has saved. """
-    queryset = CollectedBook.objects.all()
     authentication_classes = [CookieOAuth2Authentication]
+    queryset = CollectedBook.objects.all()
     serializer_class = CollectedBookSerializer
 
     def post(self, request, *args, **kwargs):

@@ -4,7 +4,6 @@ from django.db import models
 
 from book.models import CollectedBook
 
-
 class BaseComments(models.Model):
     """Base comment model"""
     paragraph = models.TextField(blank=True, null=True)

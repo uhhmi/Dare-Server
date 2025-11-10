@@ -2,7 +2,7 @@
 #pylint: disable= import-outside-toplevel
 
 from django.apps import AppConfig
-from django.db.models.signals import post_delete, post_save, pre_save
+from django.db.models.signals import post_delete, post_save, pre_save, post_migrate
 
 
 class PdfConfig(AppConfig):
@@ -20,3 +20,5 @@ class PdfConfig(AppConfig):
 
         post_delete.connect(signals.delete_image, sender=Book, weak=False)
         post_delete.connect(signals.delete_book, sender=Book, weak=False)
+
+        post_migrate.connect(signals.ensure_uncategorized_genre, sender=self, weak=False)

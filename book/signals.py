@@ -3,11 +3,9 @@
 
 import logging
 import os
-import subprocess
 import uuid
-from io import BytesIO
 
-from django.conf import settings
+from io import BytesIO
 from django.core.files.base import ContentFile
 from django.utils.text import slugify
 from pdf2image import convert_from_path
@@ -16,6 +14,18 @@ from pdf2image.exceptions import PDFInfoNotInstalledError, PDFPageCountError
 # from PIL import Image
 
 logger = logging.getLogger(__name__)
+
+def ensure_uncategorized_genre(sender, **kwargs):
+    if sender.name == "book":
+        from book.models import Genre
+        Genre.objects.get_or_create(
+            id=1,
+            defaults={
+                "name": "Uncategorized",
+                "slug": "uncategorized",
+                "is_active": False,
+            }
+        )
 
 def generate_slug(instance, **_):
     """ generate an slug for the Book model"""
@@ -75,55 +85,6 @@ def generate_cover(instance, **_):
         except Exception as e:
             logger.error(f"Unexpected error processing {instance.title}: {e}")
 
-# lef here for historical reasons
-
-# def epub_to_pdf(instance, created, **_):
-#     """Convert .epub files to PDF and generate cover"""
-
-#     if not created or not instance.book:
-#         return
-
-#     path = instance.book.path
-#     base, ext = os.path.splitext(path)
-
-#     if ext.lower() == ".pdf":
-#         generate_cover(instance)
-#         return
-
-#     if ext.lower() == ".epub":
-#         output_path = base + ".pdf"
-
-#         try:
-#             result = subprocess.run([
-#                 "ebook-convert",
-#                 path,
-#                 output_path
-#             ], check=True, capture_output=True, text=True, timeout=300)
-
-#             if result.returncode == 0:
-#                 instance.book.name = os.path.relpath(output_path, settings.MEDIA_ROOT)
-#                 instance.save(update_fields=['book'])
-
-#                 generate_cover(instance)
-
-#                 # Remove original EPUB file
-#                 if os.path.exists(path):
-#                     os.remove(path)
-#                     logger.info(f"Successfully converted {path} to PDF and removed original")
-#             else:
-#                 logger.error(f"ebook-convert failed with return code {result.returncode}")
-
-#         except subprocess.CalledProcessError as e:
-#             logger.error(f"Conversion failed for {instance.title}: {e}")
-#             if e.stderr:
-#                 logger.error(f"Error details: {e.stderr}")
-
-#         except subprocess.TimeoutExpired:
-#             logger.error(f"Conversion timeout for {instance.title}")
-
-#         except FileNotFoundError:
-#             logger.error("ebook-convert not found. Is Calibre installed?")
-
 
 def delete_image(instance, **_):
     """ delete book front image if instance deleted """
@@ -181,3 +142,54 @@ def delete_book(instance, **_):
 #                 book_images_dir=output_dir,
 #                 page_number=page_number
 #             )
+
+# Epub to pdf signal supposed to work to transform uploads to the correct extensions
+# Retired because the tool (calibre), doesn't meet the requirements to of a light deployment
+
+# def epub_to_pdf(instance, created, **_):
+#     """Convert .epub files to PDF and generate cover"""
+
+#     if not created or not instance.book:
+#         return
+
+#     path = instance.book.path
+#     base, ext = os.path.splitext(path)
+
+#     if ext.lower() == ".pdf":
+#         generate_cover(instance)
+#         return
+
+#     if ext.lower() == ".epub":
+#         output_path = base + ".pdf"
+
+#         try:
+#             result = subprocess.run([
+#                 "ebook-convert",
+#                 path,
+#                 output_path
+#             ], check=True, capture_output=True, text=True, timeout=300)
+
+#             if result.returncode == 0:
+#                 instance.book.name = os.path.relpath(output_path, settings.MEDIA_ROOT)
+#                 instance.save(update_fields=['book'])
+
+#                 generate_cover(instance)
+
+#                 # Remove original EPUB file
+#                 if os.path.exists(path):
+#                     os.remove(path)
+#                     logger.info(f"Successfully converted {path} to PDF and removed original")
+#             else:
+#                 logger.error(f"ebook-convert failed with return code {result.returncode}")
+
+#         except subprocess.CalledProcessError as e:
+#             logger.error(f"Conversion failed for {instance.title}: {e}")
+#             if e.stderr:
+#                 logger.error(f"Error details: {e.stderr}")
+
+#         except subprocess.TimeoutExpired:
+#             logger.error(f"Conversion timeout for {instance.title}")
+
+#         except FileNotFoundError:
+#             logger.error("ebook-convert not found. Is Calibre installed?")
+

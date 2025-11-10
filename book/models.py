@@ -53,13 +53,22 @@ class Genre (models.Model):
     banner_extra_data = models.CharField(max_length=250, blank=True)
 
     class Meta:
-        verbose_name = 'Articles Genre'
+        verbose_name = 'Genre'
         verbose_name_plural = 'Genres'
-
+    
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        if self.id == 1:
+            raise ValueError("You cannot delete the Uncategorized genre.")
+        super().delete(*args, **kwargs)
+
+    @property
+    def is_uncategorized(self):
+        return self.id == 1
 
     def __str__(self) -> str:
         return str(self.name)
@@ -130,7 +139,7 @@ class Book (models.Model):
     main_genre = models.ForeignKey(Genre,
         related_name="principal_books",
         on_delete=models.SET_DEFAULT,
-        default=24
+        default=1
     )
     genres = models.ManyToManyField(Genre, related_name="secondary_books", blank=True)
 

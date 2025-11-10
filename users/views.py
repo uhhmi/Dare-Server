@@ -1,5 +1,4 @@
 """Views for User creation"""
-# pylint: disable=protected-access, line-too-long
 
 from drf_social_oauth2.views import RevokeTokenView, TokenView
 from rest_framework import status
@@ -15,11 +14,10 @@ from .serializers import UserSerializer
 # Create your views here.
 
 class UserCreateView(APIView):
-    """User creation view"""
+    throttle_scope = "user"
     permission_classes = [AllowAny]
 
     def post(self, request):
-        """Managing data"""
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()
@@ -30,6 +28,7 @@ class UserCreateView(APIView):
 
 class CustomTokenView(TokenView):
     """TokenView with HTTP-only cookie support."""
+    throttle_scope = "user"
     permission_classes = [AllowAny]
 
     def post(self, request, *args, **kwargs):
@@ -52,7 +51,8 @@ class CustomTokenView(TokenView):
 
         response = super().post(request, *args, **kwargs)
 
-        # Set cookies on success
+        # Set cookies on success login
+        # Note if revalidation of credentials happens this going to be handle by middleware.
         if response.status_code == status.HTTP_200_OK and grant_type == "password":
             return self._set_response_cookies(response)
         return response
@@ -91,7 +91,7 @@ class CustomTokenView(TokenView):
 
 class CookieRevokeToken(RevokeTokenView):
     """ Token supporting revoke """
-
+    throttle_classes = []
     authentication_classes = [CookieOAuth2Authentication]
 
     def post(self, request, *args, **kwargs):
