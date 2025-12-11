@@ -52,6 +52,7 @@ ROOT_URLCONF = 'bruddanem.urls'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'users.middleware.TokenRefreshMiddleware',
@@ -84,13 +85,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'bruddanem.wsgi.application'
-
-
-# Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
-
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -129,8 +123,6 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR / "staticfiles")
 
-MEDIA_URL = 'media/'
-MEDIA_ROOT = os.path.join(BASE_DIR / "media")
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
@@ -171,21 +163,20 @@ REST_FRAMEWORK = {
 
 AUTHENTICATION_BACKENDS = [
 
-  # Google  OAuth2
+  # Google OAuth2
     'social_core.backends.google.GoogleOAuth2',
-  # Facebook OAuth2
-    'social_core.backends.facebook.FacebookAppOAuth2',
-    'social_core.backends.facebook.FacebookOAuth2',
+  # Github OAuth2
+    'social_core.backends.github.GithubOAuth2',
   # Oauth2 backend and django.ModelBackend
-   'drf_social_oauth2.backends.DjangoOAuth2',
-   'django.contrib.auth.backends.ModelBackend'
+    'drf_social_oauth2.backends.DjangoOAuth2',
+    'django.contrib.auth.backends.ModelBackend'
 ]
 
 # Token config
 
 OAUTH2_PROVIDER = {
-  "ACCESS_TOKEN_EXPIRE_SECONDS":3600,
-  "REFRESH_TOKEN_EXPIRE_SECONDS":604800
+    "ACCESS_TOKEN_EXPIRE_SECONDS":3600,
+    "REFRESH_TOKEN_EXPIRE_SECONDS":604800
 }
 
 # Google configuration
@@ -193,21 +184,45 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ.get("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY")
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ.get("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET")
 
 SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [
-    'https://www.googleapis.com/auth/userinfo.email',
-    'https://www.googleapis.com/auth/userinfo.profile',
+    'openid',
+    'email'
 ]
 
-# Facebook configuration
-SOCIAL_AUTH_FACEBOOK_KEY = os.environ.get("SOCIAL_AUTH_FACEBOOK_KEY")
-SOCIAL_AUTH_FACEBOOK_SECRET = os.environ.get("SOCIAL_AUTH_FACEBOOK_SECRET")
+SOCIAL_AUTH_GOOGLE_OAUTH2_EXTRA_DATA = ['email']
 
-# Define SOCIAL_AUTH_FACEBOOK_SCOPE to get extra permissions from Facebook.
-# Email is not sent by default, to get it, you must request the email permission.
-SOCIAL_AUTH_FACEBOOK_SCOPE = ['email']
-SOCIAL_AUTH_FACEBOOK_PROFILE_EXTRA_PARAMS = {
-    'fields': 'id, name, email'
+# GitHub OAuth
+SOCIAL_AUTH_GITHUB_KEY = os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_KEY")
+SOCIAL_AUTH_GITHUB_SECRET = os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_SECRET")
+
+SOCIAL_AUTH_GITHUB_SCOPE = ['read:user', 'user:email']
+
+# Ensures GitHub returns private emails from /user/emails
+SOCIAL_AUTH_GITHUB_PROFILE_EXTRA_PARAMS = {
+    'include_email': 'true',
 }
+
+SOCIAL_AUTH_GITHUB_USER_DETAILS_URL = 'https://api.github.com/user'
+SOCIAL_AUTH_GITHUB_EMAILS_URL = 'https://api.github.com/user/emails'
+
+SOCIAL_AUTH_GITHUB_EXTRA_DATA = ['email']
+
+SOCIAL_AUTH_PIPELINE = (
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.auth_allowed',
+    'social_core.pipeline.social_auth.social_user',
+
+    # Fetch missing email from GitHub
+    'social_core.pipeline.user.get_username',
+    'social_core.pipeline.user.create_user',
+    'social_core.pipeline.social_auth.associate_user',
+    'social_core.pipeline.social_auth.load_extra_data',
+
+    # Force email from GitHub emails endpoint
+    'social_core.pipeline.user.user_details',
+)
+
+
 
 # Optionally allow credentials (cookies) to be sent
 CORS_ALLOW_CREDENTIALS = True
-

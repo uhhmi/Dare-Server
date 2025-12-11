@@ -21,6 +21,9 @@ CSRF_COOKIE_SECURE = True
 # Static files optimization
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# Media Files Config
+MEDIA_ROOT = None
+
 # Cors Settings
 CORS_ALLOWED_ORIGINS = [
     "https://localhost:5173",
@@ -28,3 +31,6 @@ CORS_ALLOWED_ORIGINS = [
     "https://127.0.0.1:5173",
     "http://127.0.0.1:5173",
 ]
+
+# Optionally allow credentials (cookies) to be sent
+CORS_ALLOW_CREDENTIALS = True

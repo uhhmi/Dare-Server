@@ -17,8 +17,8 @@ class TokenRefreshMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-
-        if (request.path in ["/authentication/create/", "/authentication/token/"] or
+        
+        if (request.path.startswith("/authentication") or
             request.path.startswith("/admin") or
             request.COOKIES.get("access_token")):
             return self.get_response(request)
