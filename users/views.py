@@ -1,7 +1,6 @@
 """Views for User creation"""
 
 import os
-import requests
 from drf_social_oauth2.views import RevokeTokenView, TokenView, ConvertTokenView
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -66,7 +65,6 @@ class CustomTokenView(TokenView):
     permission_classes = [AllowAny]
 
     def post(self, request, *args, **kwargs):
-
         email = request.data.get("username")
         grant_type = request.data.get("grant_type")
 
@@ -83,6 +81,7 @@ class CustomTokenView(TokenView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+        request.data["client_secret"] = os.environ.get("CLIENT_SECRET")
         response = super().post(request, *args, **kwargs)
 
         # Set cookies on success login
@@ -92,7 +91,7 @@ class CustomTokenView(TokenView):
         return response
 
     
-class CustomConvertTokenView (ConvertTokenView):
+class CustomConvertTokenView(ConvertTokenView):
     """ Custom Convert Token, adds HttpOnlyCookie support. """
 
     throttle_scope = "user"
@@ -101,41 +100,9 @@ class CustomConvertTokenView (ConvertTokenView):
     def post(self, request, *args, **kwargs):
         provider = request.data.get("backend")
 
-        match provider:
-            case "google":
-                request.data["backend"] = "google-oauth2"
-
-            case "_github":
-
-                access_response = requests.post(
-                    url="https://github.com/login/oauth/access_token",
-                    data={
-                        "client_id": os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_KEY"),
-                        "client_secret": os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_SECRET"),
-                        "code": request.data["token"]
-                    },
-                    headers={
-                        "Content-Type": "application/x-www-form-urlencoded",
-                        "Accept": "application/json",
-                    },
-                    timeout=3,
-                )
-
-                github_access_token = access_response.json().get("access_token")
-
-                if not github_access_token:
-                    return Response(
-                        {"error": "Could not get Github authorization"},
-                        status=status.HTTP_400_BAD_REQUEST
-                    )
-
-                request.data["backend"] = "github"
-                request.data["token"] = github_access_token
-
-                print("o hi", request.data)
-            case _:
-                raise ValueError("Unexpected backend received.")
-                
+        if provider and provider == "google":
+            request.data["backend"] = "google-oauth2"
+            
         response = super().post(request, *args, **kwargs)
 
         if response.status_code == status.HTTP_200_OK:

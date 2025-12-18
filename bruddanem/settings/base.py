@@ -172,6 +172,19 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend'
 ]
 
+SOCIAL_AUTH_PIPELINE = (
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.auth_allowed',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'social_core.pipeline.user.create_user',
+    'users.pipeline.assign_permissions',
+    'social_core.pipeline.social_auth.associate_user',
+    'social_core.pipeline.social_auth.load_extra_data',
+    'social_core.pipeline.user.user_details',
+)
+
 # Token config
 
 OAUTH2_PROVIDER = {
@@ -189,40 +202,6 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [
 ]
 
 SOCIAL_AUTH_GOOGLE_OAUTH2_EXTRA_DATA = ['email']
-
-# GitHub OAuth
-SOCIAL_AUTH_GITHUB_KEY = os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_KEY")
-SOCIAL_AUTH_GITHUB_SECRET = os.environ.get("SOCIAL_AUTH_GITHUB_OAUTH2_SECRET")
-
-SOCIAL_AUTH_GITHUB_SCOPE = ['read:user', 'user:email']
-
-# Ensures GitHub returns private emails from /user/emails
-SOCIAL_AUTH_GITHUB_PROFILE_EXTRA_PARAMS = {
-    'include_email': 'true',
-}
-
-SOCIAL_AUTH_GITHUB_USER_DETAILS_URL = 'https://api.github.com/user'
-SOCIAL_AUTH_GITHUB_EMAILS_URL = 'https://api.github.com/user/emails'
-
-SOCIAL_AUTH_GITHUB_EXTRA_DATA = ['email']
-
-SOCIAL_AUTH_PIPELINE = (
-    'social_core.pipeline.social_auth.social_details',
-    'social_core.pipeline.social_auth.social_uid',
-    'social_core.pipeline.social_auth.auth_allowed',
-    'social_core.pipeline.social_auth.social_user',
-
-    # Fetch missing email from GitHub
-    'social_core.pipeline.user.get_username',
-    'social_core.pipeline.user.create_user',
-    'social_core.pipeline.social_auth.associate_user',
-    'social_core.pipeline.social_auth.load_extra_data',
-
-    # Force email from GitHub emails endpoint
-    'social_core.pipeline.user.user_details',
-)
-
-
 
 # Optionally allow credentials (cookies) to be sent
 CORS_ALLOW_CREDENTIALS = True
