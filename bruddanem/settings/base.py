@@ -153,9 +153,9 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.ScopedRateThrottle'
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon_burst': '30/min',
+        'anon_burst': '20/min',
         'anon_sustained': '1000/day',
-        'user_burst': '100/min',
+        'user_burst': '30/min',
         'user_sustained': '2000/day',
         'user': '3/min'
     }

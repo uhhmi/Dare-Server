@@ -12,7 +12,6 @@ from .serializers import (BookSerializer, GenreSimpleSerializer, GenreDetailSeri
 from .models import Book, Genre, Author, CollectedBook
 
 class ListView (ListAPIView):
-    """ Listing instances of the Pdf model"""
     authentication_classes = [SoftCookieOAuth2Authentication]
     queryset = Book.objects.none()
     serializer_class = BookSerializer
@@ -23,7 +22,6 @@ class ListView (ListAPIView):
         return Book.objects.filter(main_genre=genre)[:18]
 
 class BookView (RetrieveAPIView):
-    """ Single Book endpoint """
     authentication_classes = [SoftCookieOAuth2Authentication]
     queryset = Book.objects.all()
     serializer_class = BookSerializer
@@ -36,13 +34,11 @@ class BookView (RetrieveAPIView):
         return context
 
 class GenreView (RetrieveAPIView):
-    """ Single Cateogry endpoint """
     queryset = Genre.objects.exclude(id=24)
     serializer_class = GenreDetailSerializer
     lookup_field = "slug"
 
 class GenresListView (ListAPIView):
-    """ Cats cutiie """
     queryset = Genre.objects.none()
     serializer_class= GenreDetailSerializer
 
@@ -127,7 +123,6 @@ class CollectionView (CreateAPIView):
     serializer_class = CollectedBookSerializer
 
     def post(self, request, *args, **kwargs):
-        """..."""
         user = request.user
 
         if user:
@@ -140,14 +135,11 @@ class CollectionView (CreateAPIView):
         return response
 
 class DeleteFromCollectionView (DestroyAPIView):
-    """ This could be a ViewSet """
     queryset = CollectedBook.objects.all()
     serializer_class = CollectedBookSerializer
     authentication_classes = [CookieOAuth2Authentication]
 
     def get_object(self):
-        """..."""
-
         user = self.request.user
         book_id = self.kwargs['book_id']
 
@@ -158,7 +150,6 @@ class DeleteFromCollectionView (DestroyAPIView):
             )
 
 class CollectedBooksView (ListAPIView):
-    """..."""
     serializer_class = CollectedBookSerializer
     authentication_classes = [CookieOAuth2Authentication]
 
@@ -175,7 +166,6 @@ class CollectedBooksView (ListAPIView):
         return context
 
 class SingleAuthorView(RetrieveAPIView):
-    """ Single Author endpoint"""
     queryset = Author.objects.all()
     serializer_class = AuthorSerializer
     lookup_field = "slug"

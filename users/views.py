@@ -81,7 +81,10 @@ class CustomTokenView(TokenView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        request.data["client_secret"] = os.environ.get("CLIENT_SECRET")
+        mutable_data = request.data.copy()
+        mutable_data["client_secret"] = os.environ.get("CLIENT_SECRET")
+        request._full_data = mutable_data
+
         response = super().post(request, *args, **kwargs)
 
         # Set cookies on success login
