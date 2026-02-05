@@ -42,8 +42,9 @@ INSTALLED_APPS = [
     'social_django',
     'drf_social_oauth2',
     # SSL
-    "django_extensions"
-
+    "django_extensions",
+    # django-storages
+    "storages"
 ]
 
 AUTH_USER_MODEL = "users.DareUser"

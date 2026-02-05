@@ -86,17 +86,27 @@ def generate_cover(instance, **_):
             logger.error(f"Unexpected error processing {instance.title}: {e}")
 
 
-def delete_image(instance, **_):
-    """ delete book front image if instance deleted """
-    if instance.cover:
-        if os.path.isfile(instance.cover.path):
-            os.remove(instance.cover.path)
-
 def delete_book(instance, **_):
     """ delete the book file if instance deleted """
-    if instance.book.path:
-        if os.path.isfile(instance.book.path):
-            os.remove(instance.book.path)
+    if instance.book and instance.book.name:
+        instance.book.delete(save=False)
+        
+def delete_book_cover(instance, **_):
+    """ delete book front image if instance deleted """
+    if instance.cover:
+        instance.cover.delete(save=False)
+
+def delete_author_picture(instance, **_):
+    """ delete the author picture file if instance deleted """
+    if instance.picture:
+        instance.picture.delete(save=False)
+
+def delete_genre_media(instance, **_):
+    """ delete the genre media files if instance deleted """
+    if instance.picture:
+        instance.picture.delete(save=False)
+    if instance.banner:
+        instance.banner.delete(save=False)
 
 # Unused book image based functionality, it was supposed to work with internet archive bookreader
 # but this tool is not currently in use.
