@@ -50,3 +50,29 @@ STORAGES = {
         }
     }
 }
+
+# DEBUG ASSERTION
+if DEBUG:
+    raise RuntimeError("DEBUG must be False in production")
+
+# REQUIRED ENV VARS
+required_env_vars = [
+    "DATABASE_NAME",
+    "DATABASE_USER",
+    "DATABASE_PASSWORD",
+    "DATABASE_HOST",
+    "AWS_STORAGE_BUCKET_NAME",
+    "AWS_S3_ENDPOINT_URL",
+]
+
+missing = [var for var in required_env_vars if not os.environ.get(var)]
+
+if missing:
+    raise RuntimeError(f"Missing required environment variables: {', '.join(missing)}")
+
+
+if any("localhost" in origin or "127.0.0.1" in origin for origin in CORS_ALLOWED_ORIGINS):
+    raise RuntimeError("Localhost origins present in CORS_ALLOWED_ORIGINS in production")
+
+if os.environ.get("RENDER") is None:
+    raise RuntimeError("Production settings loaded outside Render")

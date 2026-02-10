@@ -44,7 +44,5 @@ tmp/
 *.bak
 
 # --- Migrations / Temporary ---
-*/migrations
-
 all.txt
-post-deploy_script.sh
+

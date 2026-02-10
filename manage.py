@@ -5,10 +5,11 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    if os.getenv("RENDER") is None:
-        os.environ.setdefault("DJANGO_SETTINGS_MODULE", "bruddanem.settings.dev")
-    else:
-        os.environ.setdefault("DJANGO_SETTINGS_MODULE", "bruddanem.settings.prod")
+    os.environ.setdefault(
+        "DJANGO_SETTINGS_MODULE",
+        "bruddanem.settings.dev"
+    )
+
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
@@ -17,6 +18,7 @@ def main():
             "available on your PYTHONPATH environment variable? Did you "
             "forget to activate a virtual environment?"
         ) from exc
+
     execute_from_command_line(sys.argv)
 
 
