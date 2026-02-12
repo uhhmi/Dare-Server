@@ -59,6 +59,7 @@ if not BASE_URL.startswith("https://"):
 
 # REQUIRED ENV VARS
 required_env_vars = [
+    "DJANGO_SETTINGS_MODULE",
     "SECRET_KEY",
     "ALLOWED_HOSTS",
     "CSRF_TRUSTED_ORIGINS",
@@ -71,7 +72,10 @@ required_env_vars = [
     "AWS_S3_REGION_NAME",
 ]
 
-missing = [var for var in required_env_vars if not os.environ.get(var)]
+missing = [
+    var for var in required_env_vars
+    if not os.environ.get(var) or os.environ.get(var).strip() == ""
+]
 
 if missing:
     raise RuntimeError(f"Missing required environment variables: {', '.join(missing)}")
