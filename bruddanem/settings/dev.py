@@ -6,12 +6,16 @@ load_dotenv()
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
+INSTALLED_APPS += ["django_extensions"] # SSL
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db_backup.sqlite3',
     }
 }
+
+BASE_URL = "https://127.0.0.1:8000/"
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR / "media")
