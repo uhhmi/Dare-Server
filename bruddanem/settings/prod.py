@@ -23,9 +23,6 @@ SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
-# Static files optimization
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
 # Base paths prefix
 BASE_URL = os.environ.get("BASE_URL")
 
@@ -45,8 +42,12 @@ STORAGES = {
             "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME"),
             "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL"),
             "region_name": os.getenv("AWS_S3_REGION_NAME"),
-            "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH"),
+            "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH", "False") == "True",
         }
+    },
+    # Static files optimization
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     }
 }
 
