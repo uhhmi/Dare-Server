@@ -6,20 +6,32 @@ from rest_framework.response import Response
 from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView, DestroyAPIView
 from users.authentications import CookieOAuth2Authentication, SoftCookieOAuth2Authentication
 from django.db.models import Q
-from django.shortcuts import get_object_or_404
-from .serializers import (BookSerializer, GenreSimpleSerializer, GenreDetailSerializer, 
+from .serializers import (BookSerializer, BookSimpleSerializer, GenreSimpleSerializer, GenreDetailSerializer, 
                           AuthorSimpleSerializer, AuthorSerializer, CollectedBookSerializer)
 from .models import Book, Genre, Author, CollectedBook
 
 class ListView (ListAPIView):
     authentication_classes = [SoftCookieOAuth2Authentication]
-    queryset = Book.objects.none()
-    serializer_class = BookSerializer
+    queryset = Genre.objects.none()
+    serializer_class = BookSimpleSerializer
 
-    def get_queryset(self):
-        genre_slug = self.kwargs.get("slug")
-        genre = get_object_or_404(Genre, slug=genre_slug)
-        return Book.objects.filter(main_genre=genre)[:18]
+    def list(self, request, *args, **kwargs):
+        rando_genres = Genre.objects.order_by("?").exclude(pk=1)[:3]
+
+        data = []
+
+        for genre in rando_genres:
+            books = Book.objects.filter(main_genre=genre)[:9]
+            serializer = self.get_serializer(books, many=True)
+
+            data.append({
+                "genre_id": genre.id,
+                "genre_name": genre.name,
+                "genre_picture": genre.banner.url,
+                "books": serializer.data
+            })
+
+        return Response(data)
 
 class BookView (RetrieveAPIView):
     authentication_classes = [SoftCookieOAuth2Authentication]
@@ -34,7 +46,7 @@ class BookView (RetrieveAPIView):
         return context
 
 class GenreView (RetrieveAPIView):
-    queryset = Genre.objects.exclude(id=24)
+    queryset = Genre.objects.exclude(id=1).order_by("name")
     serializer_class = GenreDetailSerializer
     lookup_field = "slug"
 
@@ -43,7 +55,7 @@ class GenresListView (ListAPIView):
     serializer_class= GenreDetailSerializer
 
     def get_queryset(self):
-        queryset = Genre.objects.exclude(id=24)
+        queryset = Genre.objects.exclude(id=1).order_by("name")
         limit = self.kwargs.get("limit")
 
         if limit and limit > 0:
@@ -61,6 +73,7 @@ class SearchListView(ListAPIView):
     queryset = Book.objects.none()
 
     def list(self, *args, **kwargs): 
+        print("VIEW HIT")
         search = self.request.query_params.get("search")
         genres = self.request.query_params.getlist("genre")
         author = self.request.query_params.get("author")
@@ -75,18 +88,18 @@ class SearchListView(ListAPIView):
             "genres": []
         }
 
-        # If request comes from any search bar
+        # If request comes from any search bar of the client.
         if search:
             book_qs = Book.objects.filter(title__icontains=search)
             results["books"] = BookSerializer(book_qs, many=True, context=ctx).data
 
             if not simple:
                 author_qs = Author.objects.filter(author__icontains=search)
-                genre_qs = Genre.objects.filter(name__icontains=search)
+                genre_qs = Genre.objects.filter(name__icontains=search).exclude(id=1)
 
                 results["authors"] = AuthorSimpleSerializer(author_qs, many=True, context=ctx).data
                 results["genres"] = GenreSimpleSerializer(genre_qs, many=True, context=ctx).data
-            
+            print("VIEW HuT")
             return Response(results)
         
         # If request comes from Collect option genres or Specific Genre page
@@ -100,7 +113,7 @@ class SearchListView(ListAPIView):
 
             book_qs = Book.objects.filter(query).distinct()
             results["books"] = BookSerializer(book_qs, many=True, context=self.get_serializer_context()).data
-            
+            print("VIEW HeT")
             return Response(results)
         
         # If request comes from Author page
@@ -109,6 +122,8 @@ class SearchListView(ListAPIView):
             results["books"] = BookSerializer(book_qs, many=True, context=self.get_serializer_context()).data
 
             return Response(results)
+        print("VIEW HaT")
+        return Response(results)
 
     def get_serializer_context(self):
         context = super().get_serializer_context()

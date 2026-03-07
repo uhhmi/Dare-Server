@@ -23,31 +23,35 @@ class Language (models.Model):
 
     def __str__(self) -> str:
         return str(self.language)
+    
+def genre_upload_to(instance, filename):
+    if not instance.slug:
+        # temporary fallback only during first save
+        return f"genre/{slugify(instance.name)}/{filename}"
+    return f"genre/{instance.slug}/{filename}"
 
 class Genre (models.Model):
 
     name = models.CharField(max_length=40, unique=True)
-    slug = models.SlugField(unique=True, editable=False)
+    slug = models.SlugField(unique=True, editable=False, db_index=True)
     is_active = models.BooleanField(default=True)
-    picture = models.ImageField(upload_to="genre_cover/",blank=True,
+    picture = models.ImageField(upload_to=genre_upload_to,blank=True,
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),
         ])
     picture_title = models.CharField(max_length=250, blank=True)
     picture_author = models.CharField(max_length=250, blank=True)
     picture_source = models.CharField(max_length=250, blank=True)
-    picture_source_url = models.URLField(max_length=450, blank=True)
     picture_license = models.CharField(max_length=250, blank=True)
     picture_license_url = models.URLField(max_length=450, blank=True)
     picture_extra_data = models.CharField(max_length=250, blank=True)
-    banner = models.ImageField(upload_to="genre_banner/",blank=True,
+    banner = models.ImageField(upload_to=genre_upload_to,blank=True,
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),
         ])
     banner_title = models.CharField(max_length=250, blank=True)
     banner_author = models.CharField(max_length=250, blank=True)
     banner_source = models.CharField(max_length=250, blank=True)
-    banner_source_url = models.URLField(max_length=450, blank=True)
     banner_license = models.CharField(max_length=250, blank=True)
     banner_license_url = models.URLField(max_length=450, blank=True)
     banner_extra_data = models.CharField(max_length=250, blank=True)
@@ -74,7 +78,7 @@ class Genre (models.Model):
         return str(self.name)
 
 class Author (models.Model): 
-
+    
     author = models.CharField(max_length=255)
     context = models.TextField()
     picture = models.ImageField(upload_to="author_pictures/",blank=True,
@@ -96,18 +100,39 @@ class Author (models.Model):
     def __str__(self) -> str:
         return str(self.author)
 
+
+def book_upload_to(instance, filename):
+    if instance.author and instance.author.slug:
+        return f"books/{instance.author.slug}/{filename}"
+    return f"books/unknown/{filename}"
+
+def book_cover_upload_to(instance, filename):
+    if instance.author and instance.author.slug:
+        return f"book_covers/{instance.author.slug}/{filename}"
+    return f"book_covers/unknown/{filename}"
+
 class Book (models.Model):
 
     STATUS_OPTIONS = {
+        ("draft", "Draft"),
         ("available", "Available"),
-        ("hidden", "Hidden"),
+        ("restricted", "Restricted"),
+        ("external", "External"),
+        ("missing", "Missing")
+    }
+
+    LICENSE_TYPE_OPTIONS = {
+        ("public_domain", "Public Domain"),
+        ("copyrighted", "Copyrighted"),
+        ("restricted", "Restricted"),
+        ("unknown", "Unknown")
     }
 
     SOURCE_OPTIONS = {
         ('project_gutenberg', 'Project Gutenberg'),
         ('internet_archive', 'Internet Archive'),
         ('bne', 'Biblioteca Digital Hispánica'),
-        ('otros', 'Otras fuentes'),
+        ('otros', 'Otras fuentes')
     }
 
     title = models.CharField(max_length=155, unique=True)
@@ -115,6 +140,7 @@ class Book (models.Model):
     edition = models.CharField(max_length=255)
     release = models.PositiveIntegerField()
     license = models.CharField(max_length=500, blank=True)
+    license_type = models.CharField(max_length=70, choices=LICENSE_TYPE_OPTIONS, default="unknown")
     source = models.CharField(max_length=255, blank=True, choices=SOURCE_OPTIONS)
     source_url = models.URLField(
         max_length=500,
@@ -123,17 +149,17 @@ class Book (models.Model):
         help_text="Full source website URL"
     )
     book = models.FileField(
-        upload_to="book/",
+        upload_to=book_upload_to,
         validators=[FileExtensionValidator(allowed_extensions=["pdf"])]
     )
     cover = models.ImageField(
-        upload_to="book_covers/",
+        upload_to=book_cover_upload_to,
         blank=True,
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),]
     )
     slug = models.SlugField(max_length=200, unique=True, editable=False)
-    status = models.CharField(max_length=50, choices=STATUS_OPTIONS, default="hidden")
+    status = models.CharField(max_length=50, choices=STATUS_OPTIONS, default="draft")
     author = models.ForeignKey(Author, on_delete=models.PROTECT)
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     main_genre = models.ForeignKey(Genre,

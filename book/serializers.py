@@ -37,10 +37,12 @@ class AuthorSerializer (serializers.ModelSerializer):
         model = Author
         fields = "__all__"
 
-# class BookSimpleSerializer (serializers.ModelSerializer):
-#     class Meta:
-#         model = Book
-#         fields = ("title", "cover", "release", "slug")
+class BookSimpleSerializer (serializers.ModelSerializer):
+    author = serializers.CharField(source="author.author")
+
+    class Meta:
+        model = Book
+        fields = ("id", "title", "cover", "release", "slug", "author")
 
 class BookSerializer (serializers.ModelSerializer):
     """No extra logic, but here are called the models with which this model maintain relationship"""

@@ -56,7 +56,7 @@ def generate_cover(instance, **_):
 
             if images:
                 img = images[0]
-                img = img.resize((320, 380))
+                img = img.resize((320, 400))
 
                 image_io = BytesIO()
                 img.save(image_io, format="JPEG", quality=85)
