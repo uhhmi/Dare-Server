@@ -11,6 +11,7 @@ from django.utils.text import slugify
 from pdf2image import convert_from_path
 from pdf2image.exceptions import PDFInfoNotInstalledError, PDFPageCountError
 
+# from .utils import ghostscript_available, contains_jpx, normalize_pdf
 # from PIL import Image
 
 logger = logging.getLogger(__name__)
@@ -32,6 +33,20 @@ def generate_slug(instance, **_):
     if not instance.slug:
         uu_id = str(uuid.uuid4())
         instance.slug = slugify(f"{instance.title}{uu_id[:8]}")
+
+# def normalize_uploaded_pdf(sender, instance, created, **kwargs):
+#     """ 
+#         Focused in the issue caused by pdf's with format JPEG2000 (JPX)
+#         Which is not compatible with the library (reader) used in the client
+#     """
+#     if created and instance.book:
+#         if ghostscript_available():
+#             if contains_jpx():
+#                 normalize_pdf(instance.book.path)
+#             else:
+#                 logger.error("Conversion not neccesary.")
+#         else:
+#             logger.error("Ghostscript not installed, skipping conversion")
 
 def generate_cover(instance, **_):
     """Front page generator for Books, takes the first page of the Book"""

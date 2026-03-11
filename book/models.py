@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.text import slugify
+from .validators import detect_jpx
 
 # Create your models here.
 
@@ -23,7 +24,8 @@ class Language (models.Model):
 
     def __str__(self) -> str:
         return str(self.language)
-    
+
+# upload_to helper
 def genre_upload_to(instance, filename):
     if not instance.slug:
         # temporary fallback only during first save
@@ -100,7 +102,7 @@ class Author (models.Model):
     def __str__(self) -> str:
         return str(self.author)
 
-
+# upload_to helpers
 def book_upload_to(instance, filename):
     if instance.author and instance.author.slug:
         return f"books/{instance.author.slug}/{filename}"
@@ -150,7 +152,7 @@ class Book (models.Model):
     )
     book = models.FileField(
         upload_to=book_upload_to,
-        validators=[FileExtensionValidator(allowed_extensions=["pdf"])]
+        validators=[FileExtensionValidator(allowed_extensions=["pdf"]), detect_jpx]
     )
     cover = models.ImageField(
         upload_to=book_cover_upload_to,

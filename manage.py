@@ -2,6 +2,8 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+from pathlib import Path
+from dotenv import load_dotenv
 
 def main():
     """Run administrative tasks."""
@@ -9,6 +11,12 @@ def main():
         "DJANGO_SETTINGS_MODULE",
         "bruddanem.settings.dev"
     )
+
+    BASE_DIR = Path(__file__).resolve().parent
+    env_path = BASE_DIR / ".env.prod"
+
+    if env_path.exists():
+        load_dotenv(env_path)
 
     try:
         from django.core.management import execute_from_command_line
