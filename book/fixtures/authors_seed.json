@@ -1,0 +1,156 @@
+[
+  {
+    "model": "book.Author",
+    "pk": 1,
+    "fields": {
+      "author": "Bram Stoker",
+      "context": "Bram Stoker was an Irish author best known for his Gothic horror novel Dracula, which became one of the most influential works in vampire literature and horror fiction.",
+      "picture": null,
+      "slug": "bram-stoker",
+      "birth_date": "8 November 1847",
+      "death_date": "20 April 1912",
+      "nationality": "Irish",
+      "notable_genres": [14, 28, 12, 2]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 2,
+    "fields": {
+      "author": "Fyodor Dostoyevsky",
+      "context": "Fyodor Dostoyevsky was a Russian novelist, philosopher, and journalist known for exploring psychology, morality, and existential themes in works such as Crime and Punishment and The Brothers Karamazov.",
+      "picture": null,
+      "slug": "fyodor-dostoyevsky",
+      "birth_date": "11 November 1821",
+      "death_date": "9 February 1881",
+      "nationality": "Russian",
+      "notable_genres": [11, 15, 19, 28]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 3,
+    "fields": {
+      "author": "George Orwell",
+      "context": "George Orwell was an English novelist and essayist famous for his political allegories and dystopian works, especially 1984 and Animal Farm, which critique totalitarianism and propaganda.",
+      "picture": null,
+      "slug": "george-orwell",
+      "birth_date": "25 June 1903",
+      "death_date": "21 January 1950",
+      "nationality": "British",
+      "notable_genres": [16, 26, 25, 28, 12]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 4,
+    "fields": {
+      "author": "H. G. Wells",
+      "context": "H. G. Wells was an English writer and pioneer of science fiction, known for works such as The Time Machine, The War of the Worlds, and The Invisible Man.",
+      "picture": null,
+      "slug": "h-g-wells",
+      "birth_date": "21 September 1866",
+      "death_date": "13 August 1946",
+      "nationality": "British",
+      "notable_genres": [13, 12, 23, 28]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 5,
+    "fields": {
+      "author": "H. P. Lovecraft",
+      "context": "H. P. Lovecraft was an American writer of weird fiction and cosmic horror, known for creating the Cthulhu Mythos and influencing modern horror literature.",
+      "picture": null,
+      "slug": "h-p-lovecraft",
+      "birth_date": "20 August 1890",
+      "death_date": "15 March 1937",
+      "nationality": "American",
+      "notable_genres": [17, 12, 14, 22, 15]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 6,
+    "fields": {
+      "author": "Jorge Luis Borges",
+      "context": "Jorge Luis Borges was an Argentine writer, poet, and essayist renowned for his philosophical short stories that explore infinity, identity, and labyrinthine structures of reality.",
+      "picture": null,
+      "slug": "jorge-luis-borges",
+      "birth_date": "24 August 1899",
+      "death_date": "14 June 1986",
+      "nationality": "Argentine",
+      "notable_genres": [17, 15, 10, 12]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 7,
+    "fields": {
+      "author": "Lewis Carroll",
+      "context": "Lewis Carroll was an English writer, mathematician, and logician best known for Alice's Adventures in Wonderland, a landmark work of literary nonsense and fantasy.",
+      "picture": null,
+      "slug": "lewis-carroll",
+      "birth_date": "27 January 1832",
+      "death_date": "14 January 1898",
+      "nationality": "British",
+      "notable_genres": [9, 21, 2, 28]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 8,
+    "fields": {
+      "author": "Mary Shelley",
+      "context": "Mary Shelley was an English novelist best known for Frankenstein, a foundational work of science fiction and Gothic literature exploring creation, identity, and responsibility.",
+      "picture": null,
+      "slug": "mary-shelley",
+      "birth_date": "30 August 1797",
+      "death_date": "1 February 1851",
+      "nationality": "British",
+      "notable_genres": [14, 13, 12, 15, 28]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 9,
+    "fields": {
+      "author": "Oscar Wilde",
+      "context": "Oscar Wilde was an Irish playwright, poet, and novelist known for his wit and aesthetic philosophy, especially in The Picture of Dorian Gray and his social comedies.",
+      "picture": null,
+      "slug": "oscar-wilde",
+      "birth_date": "16 October 1854",
+      "death_date": "30 November 1900",
+      "nationality": "Irish",
+      "notable_genres": [27, 4, 10, 14, 28]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 10,
+    "fields": {
+      "author": "William Golding",
+      "context": "William Golding was a British novelist and Nobel Prize laureate best known for Lord of the Flies, a novel that explores human nature, morality, and civilization.",
+      "picture": null,
+      "slug": "william-golding",
+      "birth_date": "19 September 1911",
+      "death_date": "19 June 1993",
+      "nationality": "British",
+      "notable_genres": [15, 19, 28, 25]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 11,
+    "fields": {
+      "author": "William Shakespeare",
+      "context": "William Shakespeare was an English playwright and poet widely regarded as the greatest writer in the English language, known for tragedies, comedies, and historical plays.",
+      "picture": null,
+      "slug": "william-shakespeare",
+      "birth_date": "26 April 1564",
+      "death_date": "23 April 1616",
+      "nationality": "English",
+      "notable_genres": [5, 4, 6, 7, 29]
+    }
+  }
+]

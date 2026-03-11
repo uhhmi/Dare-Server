@@ -1,0 +1,840 @@
+[
+  {
+    "model": "book.Book",
+    "pk": 1,
+    "fields": {
+      "title": "A Midsummer Night's Dream",
+      "excerpt": "A lighthearted comedy about love, magic, and mischief in an enchanted forest.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1595",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/A_Midsummer_Nights_Dream_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/A_Midsummer_Nights_Dream_by_WS_cover.jpg",
+      "slug": "a-midsummer-nights-dream",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 4,
+      "genres": [
+        2,
+        6,
+        7
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 2,
+    "fields": {
+      "title": "Hamlet",
+      "excerpt": "A tragic story of a prince struggling with revenge, duty, and inner conflict.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1603",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/Hamlet_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/Hamlet_by_WS_cover.jpg",
+      "slug": "hamlet",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 5,
+      "genres": [
+        6,
+        11,
+        15
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 3,
+    "fields": {
+      "title": "Julius Caesar",
+      "excerpt": "A political tragedy exploring power, betrayal, and the consequences of ambition.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1599",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/Julius_Caesar_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/Julius_Caesar_by_WS_cover.jpg",
+      "slug": "julius-caesar",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 5,
+      "genres": [
+        26,
+        6,
+        15
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 4,
+    "fields": {
+      "title": "King Lear",
+      "excerpt": "An aging king’s decision divides his kingdom and leads to tragedy and madness.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1606",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/King_Lear_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/King_Lear_by_WS_cover.jpg",
+      "slug": "king-lear",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 5,
+      "genres": [
+        6,
+        15,
+        19
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 5,
+    "fields": {
+      "title": "Macbeth",
+      "excerpt": "A dark tragedy about ambition, fate, and the psychological cost of power.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1606",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/Macbeth_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/Macbeth_by_WS_cover.jpg",
+      "slug": "macbeth",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 5,
+      "genres": [
+        11,
+        15,
+        6
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 6,
+    "fields": {
+      "title": "Romeo and Juliet",
+      "excerpt": "A tragic romance between two young lovers from feuding families.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1597",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/Romeo_and_Juliet_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/Romeo_and_Juliet_by_WS_cover.jpg",
+      "slug": "romeo-and-juliet",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 5,
+      "genres": [
+        6,
+        28,
+        15
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 7,
+    "fields": {
+      "title": "The Tempest",
+      "excerpt": "A tale of magic, forgiveness, and reconciliation on a mysterious island.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1611",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/william-shakespeare/The_Tempest_by_WS.pdf",
+      "cover": "book_covers/william-shakespeare/The_Tempest_by_WS_cover.jpg",
+      "slug": "the-tempest",
+      "status": "available",
+      "author_id": 11,
+      "main_genre": 2,
+      "genres": [
+        6,
+        15,
+        28
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 8,
+    "fields": {
+      "title": "The Picture of Dorian Gray",
+      "excerpt": "A philosophical novel about beauty, morality, and the consequences of a life devoted to pleasure.",
+      "edition": "London reprint of the 1891 complete edition (Simpkin, Marshall)",
+      "release": "1890",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Internet Archive",
+      "source_url": "https://openlibrary.org/",
+      "book": "books/oscar-wilde/The_Picture_of_Dorian_Gray_by_OW.pdf",
+      "cover": "book_covers/oscar-wilde/The_Picture_of_Dorian_Gray_by_OW_cover.jpg",
+      "slug": "the-picture-of-dorian-gray",
+      "status": "available",
+      "author_id": 9,
+      "main_genre": 15,
+      "genres": [
+        27,
+        14,
+        28,
+        11
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 9,
+    "fields": {
+      "title": "The Canterville Ghost",
+      "excerpt": "A humorous ghost story about an ancient spirit troubled by a modern American family.",
+      "edition": "1906 Illustrated Edition (John W. Luce & Company)",
+      "release": "1887",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Internet Archive",
+      "source_url": "https://openlibrary.org/",
+      "book": "books/oscar-wilde/The_Canterville_Ghost_by_OW.pdf",
+      "cover": "book_covers/oscar-wilde/The_Canterville_Ghost_by_OW_cover.jpg",
+      "slug": "the-canterville-ghost",
+      "status": "available",
+      "author_id": 9,
+      "main_genre": 4,
+      "genres": [
+        14,
+        17,
+        24
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 10,
+    "fields": {
+      "title": "The Happy Prince and Other Tales",
+      "excerpt": "A collection of literary fairy tales exploring compassion, sacrifice, and moral beauty.",
+      "edition": "Duckworth & Co. Reset Edition, 1920",
+      "release": "1888",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Internet Archive",
+      "source_url": "https://openlibrary.org/",
+      "book": "books/oscar-wilde/The_Happy_Prince_and_Other_Tales_by_OW.pdf",
+      "cover": "book_covers/oscar-wilde/The_Happy_Prince_and_Other_Tales_by_OW_cover.jpg",
+      "slug": "the-happy-prince-and-other-tales",
+      "status": "available",
+      "author_id": 9,
+      "main_genre": 24,
+      "genres": [
+        9,
+        15,
+        17
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 11,
+    "fields": {
+      "title": "At the Mountains of Madness",
+      "excerpt": "An Antarctic expedition uncovers ancient cosmic horrors and the terrifying history of a lost civilization.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1936",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-p-lovecraft/At_the_Mountains_of_Madness_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/At_the_Mountains_of_Madness_by_HPL_cover.jpg",
+      "slug": "at-the-mountains-of-madness",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 6,
+      "genres": [
+        3,
+        7,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 12,
+    "fields": {
+      "title": "The Call of Cthulhu",
+      "excerpt": "A fragmented investigation reveals the existence of an ancient cosmic entity and a hidden cult devoted to it.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1928",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-p-lovecraft/The_Call_of_Cthulhu_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/The_Call_of_Cthulhu_by_HPL_cover.jpg",
+      "slug": "the-call-of-cthulhu",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 6,
+      "genres": [
+        3,
+        7,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 13,
+    "fields": {
+      "title": "The Case of Charles Dexter Ward",
+      "excerpt": "A psychological and occult tale about ancestry, forbidden knowledge, and identity.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1941",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-p-lovecraft/The_Case_of_Charles_Dexter_Ward_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/The_Case_of_Charles_Dexter_Ward_by_HPL_cover.jpg",
+      "slug": "the-case-of-charles-dexter-ward",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 6,
+      "genres": [
+        3,
+        8,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 14,
+    "fields": {
+      "title": "The Colour Out of Space",
+      "excerpt": "A strange meteorite brings an indescribable cosmic force that slowly corrupts everything around it.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1927",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-p-lovecraft/The_Colour_Out_of_Space_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/The_Colour_Out_of_Space_by_HPL_cover.jpg",
+      "slug": "the-colour-out-of-space",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 6,
+      "genres": [
+        3,
+        7,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 15,
+    "fields": {
+      "title": "The Shadow over Innsmouth",
+      "excerpt": "A traveler discovers the disturbing secrets of a decaying coastal town and its inhuman inhabitants.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1936",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-p-lovecraft/The_Shadow_over_Innsmouth_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/The_Shadow_over_Innsmouth_by_HPL_cover.jpg",
+      "slug": "the-shadow-over-innsmouth",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 6,
+      "genres": [
+        3,
+        7,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 16,
+    "fields": {
+      "title": "The Alchemist",
+      "excerpt": "A gothic short story about a cursed lineage and a mysterious alchemist haunting a noble family.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1916",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Unknown",
+      "source_url": "Unknown",
+      "book": "books/h-p-lovecraft/The_Alchemist_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/The_Alchemist_by_HPL_cover.jpg",
+      "slug": "the-alchemist",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 3,
+      "genres": [
+        6,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 17,
+    "fields": {
+      "title": "Beyond the Wall of Sleep",
+      "excerpt": "A cosmic tale exploring consciousness, dreams, and otherworldly dimensions beyond human perception.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1919",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "BiblioWeb",
+      "source_url": "https://web.seducoahuila.gob.mx/biblioweb/",
+      "book": "books/h-p-lovecraft/Beyond_the_Wall_of_Sleep_by_HPL.pdf",
+      "cover": "book_covers/h-p-lovecraft/Beyond_the_Wall_of_Sleep_by_HPL_cover.jpg",
+      "slug": "beyond-the-wall-of-sleep",
+      "status": "available",
+      "author_id": 5,
+      "main_genre": 7,
+      "genres": [
+        6,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 18,
+    "fields": {
+      "title": "Through the Looking-Glass, and What Alice Found There",
+      "excerpt": "Alice steps through a mirror into a fantastical inverted world filled with peculiar characters and philosophical riddles.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1871",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "birrell.org",
+      "source_url": "http://birrell.org/",
+      "book": "books/lewis-carroll/Through_the_Looking_Glass_and_What_Alice_Found_There_by_LC.pdf",
+      "cover": "book_covers/lewis-carroll/Through_the_Looking_Glass_and_What_Alice_Found_There_by_LC_cover.jpg",
+      "slug": "through-the-looking-glass",
+      "status": "available",
+      "author_id": 7,
+      "main_genre": 4,
+      "genres": [
+        5,
+        10,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 19,
+    "fields": {
+      "title": "Crime and Punishment",
+      "excerpt": "A psychological novel exploring guilt, morality, and redemption through the mind of a troubled student.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1866",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/fyodor-dostoyevsky/Crime_and_Punishment_by_FD.pdf",
+      "cover": "book_covers/fyodor-dostoyevsky/Crime_and_Punishment_by_FD_cover.jpg",
+      "slug": "crime-and-punishment",
+      "status": "available",
+      "author_id": 2,
+      "main_genre": 1,
+      "genres": [
+        8,
+        11,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 20,
+    "fields": {
+      "title": "The Brothers Karamazov",
+      "excerpt": "A philosophical novel about faith, free will, morality, and the nature of human suffering.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1880",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/fyodor-dostoyevsky/The_Brothers_Karamazov_by_FD.pdf",
+      "cover": "book_covers/fyodor-dostoyevsky/The_Brothers_Karamazov_by_FD_cover.jpg",
+      "slug": "the-brothers-karamazov",
+      "status": "available",
+      "author_id": 2,
+      "main_genre": 1,
+      "genres": [
+        8,
+        11,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 21,
+    "fields": {
+      "title": "The Idiot",
+      "excerpt": "A novel examining innocence, society, and morality through the character of Prince Myshkin.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1869",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/fyodor-dostoyevsky/The_Idiot_by_FD.pdf",
+      "cover": "book_covers/fyodor-dostoyevsky/The_Idiot_by_FD_cover.jpg",
+      "slug": "the-idiot",
+      "status": "available",
+      "author_id": 2,
+      "main_genre": 1,
+      "genres": [
+        8,
+        11,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 22,
+    "fields": {
+      "title": "White Nights and Other Stories",
+      "excerpt": "A collection of romantic and psychological tales exploring loneliness, dreams, and human emotion.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1848",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/fyodor-dostoyevsky/White_Nights_and_Other_Stories_by_FD.pdf",
+      "cover": "book_covers/fyodor-dostoyevsky/White_Nights_and_Other_Stories_by_FD_cover.jpg",
+      "slug": "white-nights-and-other-stories",
+      "status": "available",
+      "author_id": 2,
+      "main_genre": 1,
+      "genres": [
+        8,
+        11,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 23,
+    "fields": {
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "excerpt": "A gothic novel about creation, ambition, and the ethical limits of scientific discovery.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1818",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/mary-wollstonecraft-shelley/Frankenstein_or_the_Modern_Prometheus_by_MWS.pdf",
+      "cover": "book_covers/mary-wollstonecraft-shelley/Frankenstein_or_the_Modern_Prometheus_by_MWS_cover.jpg",
+      "slug": "frankenstein-or-the-modern-prometheus",
+      "status": "available",
+      "author_id": 8,
+      "main_genre": 3,
+      "genres": [
+        7,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 24,
+    "fields": {
+      "title": "Tales and Stories",
+      "excerpt": "A collection of gothic and speculative tales exploring imagination, fate, and the supernatural.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1891",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/mary-wollstonecraft-shelley/Tales_and_Stories_by_MWS.pdf",
+      "cover": "book_covers/mary-wollstonecraft-shelley/Tales_and_Stories_by_MWS_cover.jpg",
+      "slug": "tales-and-stories",
+      "status": "available",
+      "author_id": 8,
+      "main_genre": 3,
+      "genres": [
+        4,
+        7,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 25,
+    "fields": {
+      "title": "The Last Man",
+      "excerpt": "A post-apocalyptic novel about human extinction, loneliness, and the fragility of civilization.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1826",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/mary-wollstonecraft-shelley/The_Last_Man_by_MWS.pdf",
+      "cover": "book_covers/mary-wollstonecraft-shelley/The_Last_Man_by_MWS_cover.jpg",
+      "slug": "the-last-man",
+      "status": "available",
+      "author_id": 8,
+      "main_genre": 7,
+      "genres": [
+        1,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 26,
+    "fields": {
+      "title": "Dracula",
+      "excerpt": "A gothic horror novel about Count Dracula and the clash between modernity and ancient evil.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1897",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/bram-stoker/Dracula_by_BS.pdf",
+      "cover": "book_covers/bram-stoker/Dracula_by_BS_cover.jpg",
+      "slug": "dracula",
+      "status": "available",
+      "author_id": 1,
+      "main_genre": 3,
+      "genres": [
+        6,
+        12,
+        9
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 27,
+    "fields": {
+      "title": "Dracula's Guest",
+      "excerpt": "A gothic short story connected to the Dracula mythos, filled with suspense and supernatural tension.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1914",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/bram-stoker/Draculas_Guest_by_BS.pdf",
+      "cover": "book_covers/bram-stoker/Draculas_Guest_by_BS_cover.jpg",
+      "slug": "draculas-guest",
+      "status": "available",
+      "author_id": 1,
+      "main_genre": 3,
+      "genres": [
+        6,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 28,
+    "fields": {
+      "title": "The Mystery of the Sea",
+      "excerpt": "A gothic adventure novel blending romance, mystery, and supernatural elements.",
+      "edition": "Public Domain Digital Edition",
+      "release": "1902",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/bram-stoker/The_Mystery_of_the_Sea_by_BS.pdf",
+      "cover": "book_covers/bram-stoker/The_Mystery_of_the_Sea_by_BS_cover.jpg",
+      "slug": "the-mystery-of-the-sea",
+      "status": "available",
+      "author_id": 1,
+      "main_genre": 3,
+      "genres": [
+        9,
+        4,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 29,
+    "fields": {
+      "title": "The Invisible Man: A Grotesque Romance",
+      "excerpt": "A scientist discovers the secret of invisibility, leading to isolation, paranoia, and moral collapse.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1897",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-g-wells/The_Invisible_Man_A_Grotesque_Romance_by_HGW.pdf",
+      "cover": "book_covers/h-g-wells/The_Invisible_Man_A_Grotesque_Romance_by_HGW_cover.jpg",
+      "slug": "the-invisible-man",
+      "status": "available",
+      "author_id": 4,
+      "main_genre": 7,
+      "genres": [
+        8,
+        1,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 30,
+    "fields": {
+      "title": "The Red Room",
+      "excerpt": "A chilling short story about fear, isolation, and the psychological terror of darkness.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1896",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-g-wells/The_Red_Room_by_HGW.pdf",
+      "cover": "book_covers/h-g-wells/The_Red_Room_by_HGW_cover.jpg",
+      "slug": "the-red-room",
+      "status": "available",
+      "author_id": 4,
+      "main_genre": 6,
+      "genres": [
+        3,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 31,
+    "fields": {
+      "title": "The Time Machine",
+      "excerpt": "A scientist travels into the distant future and discovers the unsettling fate of humanity.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1895",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-g-wells/The_Time_Machine_by_HGW.pdf",
+      "cover": "book_covers/h-g-wells/The_Time_Machine_by_HGW_cover.jpg",
+      "slug": "the-time-machine",
+      "status": "available",
+      "author_id": 4,
+      "main_genre": 7,
+      "genres": [
+        1,
+        8,
+        12
+      ],
+      "language_id": 1
+    }
+  },
+  {
+    "model": "book.Book",
+    "pk": 32,
+    "fields": {
+      "title": "The War of the Worlds",
+      "excerpt": "A groundbreaking science fiction novel depicting a Martian invasion of Earth and humanity’s struggle for survival.",
+      "edition": "Project Gutenberg Digital Edition",
+      "release": "1898",
+      "license": "Public Domain",
+      "license_type": "public_domain",
+      "source": "Project Gutenberg",
+      "source_url": "https://www.gutenberg.org/",
+      "book": "books/h-g-wells/The_War_of_the_Worlds_by_HGW.pdf",
+      "cover": "book_covers/h-g-wells/The_War_of_the_Worlds_by_HGW_cover.jpg",
+      "slug": "the-war-of-the-worlds",
+      "status": "available",
+      "author_id": 4,
+      "main_genre": 7,
+      "genres": [
+        1,
+        9,
+        12
+      ],
+      "language_id": 1
+    }
+  }
+]

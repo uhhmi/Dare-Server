@@ -1,0 +1,18 @@
+[
+  {
+    "model": "book.Language",
+    "pk": 1,
+    "fields": {
+        "language": "english",
+        "slug": "english"
+    }
+  },
+  {
+    "model": "book.Language",
+    "pk": 2,
+    "fields": {
+        "language": "español",
+        "slug": "español"
+    }
+  }
+]
