@@ -15,7 +15,6 @@ class PdfConfig(AppConfig):
 
         pre_save.connect(signals.generate_slug, sender=Book, weak=False)
 
-        # post_save.connect(signals.normalize_uploaded_pdf, sender=Book, weak=False)
         post_save.connect(signals.generate_cover, sender=Book, weak=False)
 
         post_delete.connect(signals.delete_book_cover, sender=Book, weak=False)
