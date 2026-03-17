@@ -55,3 +55,12 @@ else:
 EOF
 
 echo "🎉 Post-deploy task completed successfully!"
+
+python manage.py loaddata .\book\fixtures\language_seed.json
+echo "✅ Language seed uploaded"
+python manage.py loaddata .\book\fixtures\genres_seed.json
+echo "✅ Genres seed uploaded"
+python manage.py loaddata .\book\fixtures\authors_seed.json
+echo "✅ Authors seed uploaded"
+python manage.py loaddata .\book\fixtures\books_seed.json
+echo "✅ Books seed uploaded"
