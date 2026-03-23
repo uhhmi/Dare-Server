@@ -18,7 +18,7 @@ _app_cache = None
 def get_app():
     global _app_cache
     if _app_cache is None:
-        _app_cache = Application.objects.get(name="Dare-Service")
+        _app_cache = Application.objects.get(name="Dare_Service")
     return _app_cache
 
 # Global lock to prevent simultaneous token refreshes
@@ -85,14 +85,9 @@ class TokenRefreshMiddleware:
 
         if not refresh_token:
             return self.get_response(request)
-        # try:
-        #     if not RefreshToken.objects.filter(token=refresh_token).exists():
-        #         return self.get_response(request)
-        # except Exception:
-        #     # If database is locked or any error, just continue without refresh
-        #     return self.get_response(request)
 
         lock = get_lock(refresh_token)
+
         if not lock.acquire(blocking=False):  # Non-blocking acquire
             # If another request is already refreshing, skip this attempt
             return self.get_response(request)
