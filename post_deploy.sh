@@ -3,9 +3,9 @@ set -o errexit
 
 echo "🚀 Running Django post-deploy task . . ."
 
-# --- Temporary Cleaning the database ---
-echo "🧹 Cleaning Database . . ."
-python manage.py flush --noinput
+# # --- Temporary Cleaning the database ---
+# echo "🧹 Cleaning Database . . ."
+# python manage.py flush --noinput
 
 # --- Apply migrations ---
 echo "📦 Applying database migrations . . ."

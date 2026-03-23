@@ -9,7 +9,7 @@ from .models import Author, Book, CollectedBook, Genre, Language
 @admin.register(Book)
 class BookAdmin (admin.ModelAdmin):
     """ Book Admin Manager"""
-    list_display = ("title", "excerpt", "book")
+    list_display = ("title", "release", "status", "edition")
 
 @admin.register(Language)
 class LanguageAdmin(admin.ModelAdmin):
