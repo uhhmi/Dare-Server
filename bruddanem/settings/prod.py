@@ -51,6 +51,7 @@ STORAGES = {
             "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL"),
             "region_name": os.getenv("AWS_S3_REGION_NAME"),
             "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH", "False") == "True",
+            "querystring_expire": int(os.getenv("AWS_QUERYSTRING_EXPIRE", 3600)),
         }
     },
     # Static files optimization
