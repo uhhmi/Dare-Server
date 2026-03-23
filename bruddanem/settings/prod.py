@@ -43,6 +43,8 @@ CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "").split()
 # Optionally allow credentials (cookies) to be sent
 CORS_ALLOW_CREDENTIALS = True
 
+AWS_S3_SIGNATURE_VERSION = "s3v4"
+
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",
@@ -52,6 +54,7 @@ STORAGES = {
             "region_name": os.getenv("AWS_S3_REGION_NAME"),
             "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH", "False") == "True",
             "querystring_expire": int(os.getenv("AWS_QUERYSTRING_EXPIRE", 3600)),
+            "addressing_style": "path",
         }
     },
     # Static files optimization
