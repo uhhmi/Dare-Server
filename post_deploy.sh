@@ -3,6 +3,9 @@ set -o errexit
 
 echo "🚀 Running Django post-deploy task . . ."
 
+# --- Apply Database cleanup ---
+python manage.py flush --no-input
+
 # --- Apply migrations ---
 echo "📦 Applying database migrations . . ."
 python manage.py migrate --noinput
@@ -40,7 +43,7 @@ from oauth2_provider.models import Application
 from django.contrib.auth import get_user_model
 User = get_user_model()
 admin = User.objects.filter(is_superuser=True).first()
-if admin and not Application.objects.filter(name="DARE_APP").exists():
+if admin and not Application.objects.filter(name="Dare_Service").exists():
     app = Application.objects.create(
         name="DARE_APP",
         client_type=Application.CLIENT_CONFIDENTIAL,
@@ -56,11 +59,18 @@ EOF
 
 echo "🎉 Post-deploy task completed successfully!"
 
-python manage.py loaddata .\book\fixtures\language_seed.json
-echo "✅ Language seed uploaded"
-python manage.py loaddata .\book\fixtures\genres_seed.json
-echo "✅ Genres seed uploaded"
-python manage.py loaddata .\book\fixtures\authors_seed.json
-echo "✅ Authors seed uploaded"
-python manage.py loaddata .\book\fixtures\books_seed.json
-echo "✅ Books seed uploaded"
+echo "🌱 Checking if database needs seeding..."
+
+python manage.py shell <<EOF
+from book.models import Book
+
+if Book.objects.exists():
+    print("📚 Database already populated → skipping fixtures")
+else:
+    print("🌱 Empty database → loading fixtures...")
+    import os
+    os.system("python manage.py loaddata book/fixtures/language_seed.json")
+    os.system("python manage.py loaddata book/fixtures/genres_seed.json")
+    os.system("python manage.py loaddata book/fixtures/authors_seed.json")
+    os.system("python manage.py loaddata book/fixtures/books_seed.json")
+EOF
