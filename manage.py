@@ -3,7 +3,6 @@
 import os
 import sys
 from pathlib import Path
-from dotenv import load_dotenv
 
 def main():
     """Run administrative tasks."""
@@ -13,9 +12,10 @@ def main():
     )
 
     BASE_DIR = Path(__file__).resolve().parent
-    env_path = BASE_DIR / ".env.prod"
+    env_path = BASE_DIR / ".env"
 
     if env_path.exists():
+        from dotenv import load_dotenv
         load_dotenv(env_path)
 
     try:
