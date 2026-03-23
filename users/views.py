@@ -1,13 +1,14 @@
 """Views for User creation"""
 
-import os
 from drf_social_oauth2.views import RevokeTokenView, TokenView, ConvertTokenView
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from users.authentications import CookieOAuth2Authentication
+from oauth2_provider.models import Application
+
+from .authentications import CookieOAuth2Authentication
 
 from .models import DareUser
 from .serializers import UserSerializer
@@ -80,9 +81,13 @@ class CustomTokenView(TokenView):
                 { "error": "grant_type parameter is required"},
                 status=status.HTTP_400_BAD_REQUEST
             )
+        app = Application.objects.get(name="Dare-Service")
 
         mutable_data = request.data.copy()
-        mutable_data["client_secret"] = os.environ.get("CLIENT_SECRET")
+
+        if not mutable_data.get("client_secret"):
+            mutable_data["client_secret"] = app.client_secret
+            
         request._full_data = mutable_data
 
         response = super().post(request, *args, **kwargs)
