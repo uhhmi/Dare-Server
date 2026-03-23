@@ -81,7 +81,7 @@ class CustomTokenView(TokenView):
                 { "error": "grant_type parameter is required"},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        app = Application.objects.get(name="Dare-Service")
+        app = Application.objects.get(name="Dare_Service")
 
         mutable_data = request.data.copy()
 
