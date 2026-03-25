@@ -17,6 +17,7 @@ db.sqlite3.backup
 # --- Virtual envs ---
 venv/
 .env
+.env2
 .env.*
 
 # --- Tests ---
@@ -43,6 +44,11 @@ tmp/
 .cache/
 *.bak
 
-# --- Migrations / Temporary ---
+# --- Random dev files ---
 all.txt
+cert.*
 
+# --- Specifix ---
+book/utils.py
+Dare-Server.env
+Dare-Server-2.env

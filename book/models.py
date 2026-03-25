@@ -35,6 +35,7 @@ def genre_upload_to(instance, filename):
 class Genre (models.Model):
 
     name = models.CharField(max_length=40, unique=True)
+    description = models.TextField(blank=True)
     slug = models.SlugField(unique=True, editable=False, db_index=True)
     is_active = models.BooleanField(default=True)
     picture = models.ImageField(upload_to=genre_upload_to,blank=True,
