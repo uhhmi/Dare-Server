@@ -9,7 +9,6 @@ from users.authentications import CookieOAuth2Authentication
 from .models import PersonalComment
 from .serializers import PersonalCommentSerializer
 
-
 class CommentsViewset (ModelViewSet):
     """..."""
     authentication_classes = [CookieOAuth2Authentication]

@@ -73,7 +73,9 @@ from django.core.management import call_command
 
 if not Book.objects.exists():
     print("🌱 Empty DB → loading fixtures...")
-    call_command("loaddata", "book/fixtures/language_seed.json")
+    call_command("loaddata", "book/fixtures/languages_seed.json")
+    call_command("loaddata", "book/fixtures/formats_seed.json")
+    call_command("loaddata", "book/fixtures/themes_seed.json")
     call_command("loaddata", "book/fixtures/genres_seed.json")
     call_command("loaddata", "book/fixtures/authors_seed.json")
     call_command("loaddata", "book/fixtures/books_seed.json")

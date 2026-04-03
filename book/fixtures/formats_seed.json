@@ -1,0 +1,134 @@
+[
+  {
+    "model": "book.Format",
+    "pk": 1,
+    "fields": {
+      "name": "Play",
+      "slug": "play",
+      "picture": "format/play/picture.jpg",
+      "picture_title": "King Lear and Cordelia",
+      "picture_extra_data": "",
+      "picture_author": "Edward Matthew Ward R.A.",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "format/play/banner.jpg",
+      "banner_title": "Large view of the Teatro San Carlo",
+      "banner_extra_data": "",
+      "banner_author": "",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "CC0 1.0",
+      "banner_license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "model": "book.Format",
+    "pk": 2,
+    "fields": {
+      "name": "Poetry",
+      "slug": "poetry",
+      "picture": "format/poetry/picture.jpg",
+      "picture_title": "Poetry for children",
+      "picture_extra_data": "",
+      "picture_author": "Various Artists",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "format/poetry/banner.jpg",
+      "banner_title": "Illustration from the Anthology of Moder Bohemian Poetry",
+      "banner_extra_data": "",
+      "banner_author": "Václav Rytíř",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Format",
+    "pk": 3,
+    "fields": {
+      "name": "Autobiography",
+      "slug": "autobiography",
+      "picture": "format/autobiography/picture.jpg",
+      "picture_title": "Woman writting on a table",
+      "picture_extra_data": "",
+      "picture_author": "Thomas Pollock Anshutz",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "format/autobiography/banner.jpg",
+      "banner_title": "Some text devoid of context",
+      "banner_extra_data": "clerical staff of the Pennsylvania Provincial Court",
+      "banner_author": "clerical staff of the Pennsylvania Provincial Court",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Format",
+    "pk": 4,
+    "fields": {
+      "name": "Essay",
+      "slug": "essay",
+      "picture": "format/essay/picture.jpg",
+      "picture_title": "seamless texture of a metal surface photographed in a warm climate",
+      "picture_extra_data": "Sisters.seamless",
+      "picture_author": "Sisters.seamless",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "CC0 1.0",
+      "picture_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "banner": "format/essay/banner.jpg",
+      "banner_title": "Art Style: Geometric abstraction",
+      "banner_extra_data": "",
+      "banner_author": "Wassily Kandinsky",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Format",
+    "pk": 5,
+    "fields": {
+      "name": "Short story",
+      "slug": "short-story",
+      "picture": "format/short-story/picture.jpg",
+      "picture_title": "Cover page of Short Stories magazine, 1926 Aug 10. Text: IDOLS",
+      "picture_extra_data": "https://archive.org/details/short_stories_august_10_1926",
+      "picture_author": "Edgar G. Whitmack (cover)",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "format/short-story/banner.jpg",
+      "banner_title": "Short Stories for Short People",
+      "banner_extra_data": "https://archive.org/details/short-stories-for-short-people",
+      "banner_author": "Alicia Aspinwall, illustrated by Marie L. Danforth",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Format",
+    "pk": 6,
+    "fields": {
+      "name": "Novel",
+      "slug": "novel",
+      "picture": "format/novel/picture.jpg",
+      "picture_title": "Wallpaper texture",
+      "picture_extra_data": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication",
+      "picture_author": "PantheraLeo1359531",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "CC0 1.0",
+      "picture_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "banner": "format/novel/banner.jpg",
+      "banner_title": "Don Quixote and the Dead Mule",
+      "banner_extra_data": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication",
+      "banner_author": "Honoré Daumier",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "CC0 1.0",
+      "banner_license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+]

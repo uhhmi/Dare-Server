@@ -15,14 +15,12 @@
       "cover": "book_covers/william-shakespeare/A_Midsummer_Nights_Dream_by_WS_cover.jpg",
       "slug": "a-midsummer-nights-dream",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 4,
-      "genres": [
-        2,
-        6,
-        7
-      ],
-      "language_id": 1
+      "genres": [10, 3],
+      "themes": []
     }
   },
   {
@@ -41,14 +39,12 @@
       "cover": "book_covers/william-shakespeare/Hamlet_by_WS_cover.jpg",
       "slug": "hamlet",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 5,
-      "genres": [
-        6,
-        11,
-        15
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": [6, 4]
     }
   },
   {
@@ -67,14 +63,12 @@
       "cover": "book_covers/william-shakespeare/Julius_Caesar_by_WS_cover.jpg",
       "slug": "julius-caesar",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 5,
-      "genres": [
-        26,
-        6,
-        15
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": [6]
     }
   },
   {
@@ -93,14 +87,12 @@
       "cover": "book_covers/william-shakespeare/King_Lear_by_WS_cover.jpg",
       "slug": "king-lear",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 5,
-      "genres": [
-        6,
-        15,
-        19
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": [6]
     }
   },
   {
@@ -119,14 +111,12 @@
       "cover": "book_covers/william-shakespeare/Macbeth_by_WS_cover.jpg",
       "slug": "macbeth",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 5,
-      "genres": [
-        11,
-        15,
-        6
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -145,14 +135,12 @@
       "cover": "book_covers/william-shakespeare/Romeo_and_Juliet_by_WS_cover.jpg",
       "slug": "romeo-and-juliet",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
+      "format": 1,
       "main_genre": 5,
-      "genres": [
-        6,
-        28,
-        15
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -171,14 +159,12 @@
       "cover": "book_covers/william-shakespeare/The_Tempest_by_WS_cover.jpg",
       "slug": "the-tempest",
       "status": "available",
+      "language_id": 1,
       "author_id": 11,
-      "main_genre": 2,
-      "genres": [
-        6,
-        15,
-        28
-      ],
-      "language_id": 1
+      "format": 1,
+      "main_genre": 4,
+      "genres": [5],
+      "themes": []
     }
   },
   {
@@ -197,15 +183,12 @@
       "cover": "book_covers/oscar-wilde/The_Picture_of_Dorian_Gray_by_OW_cover.jpg",
       "slug": "the-picture-of-dorian-gray",
       "status": "available",
+      "language_id": 1,
       "author_id": 9,
-      "main_genre": 15,
-      "genres": [
-        27,
-        14,
-        28,
-        11
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 9,
+      "genres": [],
+      "themes": [2]
     }
   },
   {
@@ -224,14 +207,12 @@
       "cover": "book_covers/oscar-wilde/The_Canterville_Ghost_by_OW_cover.jpg",
       "slug": "the-canterville-ghost",
       "status": "available",
+      "language_id": 1,
       "author_id": 9,
+      "format": 5,
       "main_genre": 4,
-      "genres": [
-        14,
-        17,
-        24
-      ],
-      "language_id": 1
+      "genres": [9],
+      "themes": []
     }
   },
   {
@@ -250,14 +231,12 @@
       "cover": "book_covers/oscar-wilde/The_Happy_Prince_and_Other_Tales_by_OW_cover.jpg",
       "slug": "the-happy-prince-and-other-tales",
       "status": "available",
+      "language_id": 1,
       "author_id": 9,
-      "main_genre": 24,
-      "genres": [
-        9,
-        15,
-        17
-      ],
-      "language_id": 1
+      "format": 5,
+      "main_genre": 8,
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -276,15 +255,12 @@
       "cover": "book_covers/h-p-lovecraft/At_the_Mountains_of_Madness_by_HPL_cover.jpg",
       "slug": "at-the-mountains-of-madness",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        7,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [7],
+      "themes": []
     }
   },
   {
@@ -303,15 +279,12 @@
       "cover": "book_covers/h-p-lovecraft/The_Call_of_Cthulhu_by_HPL_cover.jpg",
       "slug": "the-call-of-cthulhu",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        7,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -330,15 +303,12 @@
       "cover": "book_covers/h-p-lovecraft/The_Case_of_Charles_Dexter_Ward_by_HPL_cover.jpg",
       "slug": "the-case-of-charles-dexter-ward",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        8,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [9],
+      "themes": []
     }
   },
   {
@@ -357,15 +327,12 @@
       "cover": "book_covers/h-p-lovecraft/The_Colour_Out_of_Space_by_HPL_cover.jpg",
       "slug": "the-colour-out-of-space",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        7,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -384,15 +351,12 @@
       "cover": "book_covers/h-p-lovecraft/The_Shadow_over_Innsmouth_by_HPL_cover.jpg",
       "slug": "the-shadow-over-innsmouth",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        7,
-        8,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -411,14 +375,12 @@
       "cover": "book_covers/h-p-lovecraft/The_Alchemist_by_HPL_cover.jpg",
       "slug": "the-alchemist",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
-      "main_genre": 3,
-      "genres": [
-        6,
-        8,
-        12
-      ],
-      "language_id": 1
+      "format": 5,
+      "main_genre": 6,
+      "genres": [9],
+      "themes": []
     }
   },
   {
@@ -437,14 +399,12 @@
       "cover": "book_covers/h-p-lovecraft/Beyond_the_Wall_of_Sleep_by_HPL_cover.jpg",
       "slug": "beyond-the-wall-of-sleep",
       "status": "available",
+      "language_id": 1,
       "author_id": 5,
+      "format": 5,
       "main_genre": 7,
-      "genres": [
-        6,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes":[4]
     }
   },
   {
@@ -463,14 +423,12 @@
       "cover": "book_covers/lewis-carroll/Through_the_Looking_Glass_and_What_Alice_Found_There_by_LC_cover.jpg",
       "slug": "through-the-looking-glass",
       "status": "available",
+      "language_id": 1,
       "author_id": 7,
-      "main_genre": 4,
-      "genres": [
-        5,
-        10,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 8,
+      "genres": [13, 3],
+      "themes": []
     }
   },
   {
@@ -489,14 +447,12 @@
       "cover": "book_covers/fyodor-dostoyevsky/Crime_and_Punishment_by_FD_cover.jpg",
       "slug": "crime-and-punishment",
       "status": "available",
+      "language_id": 1,
       "author_id": 2,
-      "main_genre": 1,
-      "genres": [
-        8,
-        11,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 5,
+      "genres": [],
+      "themes": [1, 2]
     }
   },
   {
@@ -515,14 +471,12 @@
       "cover": "book_covers/fyodor-dostoyevsky/The_Brothers_Karamazov_by_FD_cover.jpg",
       "slug": "the-brothers-karamazov",
       "status": "available",
+      "language_id": 1,
       "author_id": 2,
-      "main_genre": 1,
-      "genres": [
-        8,
-        11,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 5,
+      "genres": [],
+      "themes": [2, 4]
     }
   },
   {
@@ -541,14 +495,12 @@
       "cover": "book_covers/fyodor-dostoyevsky/The_Idiot_by_FD_cover.jpg",
       "slug": "the-idiot",
       "status": "available",
+      "language_id": 1,
       "author_id": 2,
-      "main_genre": 1,
-      "genres": [
-        8,
-        11,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 5,
+      "genres": [],
+      "themes": [2]
     }
   },
   {
@@ -567,14 +519,12 @@
       "cover": "book_covers/fyodor-dostoyevsky/White_Nights_and_Other_Stories_by_FD_cover.jpg",
       "slug": "white-nights-and-other-stories",
       "status": "available",
+      "language_id": 1,
       "author_id": 2,
-      "main_genre": 1,
-      "genres": [
-        8,
-        11,
-        12
-      ],
-      "language_id": 1
+      "format": 5,
+      "main_genre": 5,
+      "genres": [],
+      "themes": [1]
     }
   },
   {
@@ -593,14 +543,12 @@
       "cover": "book_covers/mary-wollstonecraft-shelley/Frankenstein_or_the_Modern_Prometheus_by_MWS_cover.jpg",
       "slug": "frankenstein-or-the-modern-prometheus",
       "status": "available",
+      "language_id": 1,
       "author_id": 8,
-      "main_genre": 3,
-      "genres": [
-        7,
-        8,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 9,
+      "genres": [7],
+      "themes": [2]
     }
   },
   {
@@ -619,14 +567,12 @@
       "cover": "book_covers/mary-wollstonecraft-shelley/Tales_and_Stories_by_MWS_cover.jpg",
       "slug": "tales-and-stories",
       "status": "available",
+      "language_id": 1,
       "author_id": 8,
-      "main_genre": 3,
-      "genres": [
-        4,
-        7,
-        12
-      ],
-      "language_id": 1
+      "format": 5,
+      "main_genre": 9,
+      "genres": [],
+      "themes": []
     }
   },
   {
@@ -645,14 +591,12 @@
       "cover": "book_covers/mary-wollstonecraft-shelley/The_Last_Man_by_MWS_cover.jpg",
       "slug": "the-last-man",
       "status": "available",
+      "language_id": 1,
       "author_id": 8,
+      "format": 6,
       "main_genre": 7,
-      "genres": [
-        1,
-        8,
-        12
-      ],
-      "language_id": 1
+      "genres": [11],
+      "themes": []
     }
   },
   {
@@ -671,14 +615,12 @@
       "cover": "book_covers/bram-stoker/Dracula_by_BS_cover.jpg",
       "slug": "dracula",
       "status": "available",
+      "language_id": 1,
       "author_id": 1,
-      "main_genre": 3,
-      "genres": [
-        6,
-        12,
-        9
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 9,
+      "genres": [6],
+      "themes": []
     }
   },
   {
@@ -697,14 +639,12 @@
       "cover": "book_covers/bram-stoker/Draculas_Guest_by_BS_cover.jpg",
       "slug": "draculas-guest",
       "status": "available",
+      "language_id": 1,
       "author_id": 1,
-      "main_genre": 3,
-      "genres": [
-        6,
-        9,
-        12
-      ],
-      "language_id": 1
+      "format": 5,
+      "main_genre": 9,
+      "genres": [6],
+      "themes": []
     }
   },
   {
@@ -723,14 +663,12 @@
       "cover": "book_covers/bram-stoker/The_Mystery_of_the_Sea_by_BS_cover.jpg",
       "slug": "the-mystery-of-the-sea",
       "status": "available",
+      "language_id": 1,
       "author_id": 1,
-      "main_genre": 3,
-      "genres": [
-        9,
-        4,
-        12
-      ],
-      "language_id": 1
+      "format": 6,
+      "main_genre": 5,
+      "genres": [],
+      "themes": [1]
     }
   },
   {
@@ -749,14 +687,12 @@
       "cover": "book_covers/h-g-wells/The_Invisible_Man_A_Grotesque_Romance_by_HGW_cover.jpg",
       "slug": "the-invisible-man",
       "status": "available",
+      "language_id": 1,
       "author_id": 4,
+      "format": 6,
       "main_genre": 7,
-      "genres": [
-        8,
-        1,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": [1]
     }
   },
   {
@@ -775,14 +711,12 @@
       "cover": "book_covers/h-g-wells/The_Red_Room_by_HGW_cover.jpg",
       "slug": "the-red-room",
       "status": "available",
+      "language_id": 1,
       "author_id": 4,
+      "format": 5,
       "main_genre": 6,
-      "genres": [
-        3,
-        8,
-        12
-      ],
-      "language_id": 1
+      "genres": [9],
+      "themes": [1]
     }
   },
   {
@@ -801,14 +735,12 @@
       "cover": "book_covers/h-g-wells/The_Time_Machine_by_HGW_cover.jpg",
       "slug": "the-time-machine",
       "status": "available",
+      "language_id": 1,
       "author_id": 4,
+      "format": 6,
       "main_genre": 7,
-      "genres": [
-        1,
-        8,
-        12
-      ],
-      "language_id": 1
+      "genres": [11],
+      "themes": []
     }
   },
   {
@@ -827,14 +759,12 @@
       "cover": "book_covers/h-g-wells/The_War_of_the_Worlds_by_HGW_cover.jpg",
       "slug": "the-war-of-the-worlds",
       "status": "available",
+      "language_id": 1,
       "author_id": 4,
+      "format": 6,
       "main_genre": 7,
-      "genres": [
-        1,
-        9,
-        12
-      ],
-      "language_id": 1
+      "genres": [],
+      "themes": []
     }
   }
 ]

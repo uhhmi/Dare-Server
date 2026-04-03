@@ -24,21 +24,20 @@ class Language (models.Model):
 
     def __str__(self) -> str:
         return str(self.language)
+    
+def categorizer_upload_to (instance, filename):
+    """ Generic upload_to helper: Genre, Theme and Format. """
+    model_name = instance._meta.model_name # genre, theme or format.
+    slug = instance.slug or slugify(instance.name)
 
-# upload_to helper
-def genre_upload_to(instance, filename):
-    if not instance.slug:
-        # temporary fallback only during first save
-        return f"genre/{slugify(instance.name)}/{filename}"
-    return f"genre/{instance.slug}/{filename}"
-
-class Genre (models.Model):
-
-    name = models.CharField(max_length=40, unique=True)
+    return f"{model_name}/{slug}/{filename}"
+    
+class BaseCategorizer (models.Model):
+    name = models.CharField(max_length=55, unique=True)
     description = models.TextField(blank=True)
     slug = models.SlugField(unique=True, editable=False, db_index=True)
     is_active = models.BooleanField(default=True)
-    picture = models.ImageField(upload_to=genre_upload_to,blank=True,
+    picture = models.ImageField(upload_to=categorizer_upload_to, blank=True,
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),
         ])
@@ -48,7 +47,7 @@ class Genre (models.Model):
     picture_license = models.CharField(max_length=250, blank=True)
     picture_license_url = models.URLField(max_length=450, blank=True)
     picture_extra_data = models.CharField(max_length=250, blank=True)
-    banner = models.ImageField(upload_to=genre_upload_to,blank=True,
+    banner = models.ImageField(upload_to=categorizer_upload_to, blank=True,
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),
         ])
@@ -60,13 +59,34 @@ class Genre (models.Model):
     banner_extra_data = models.CharField(max_length=250, blank=True)
 
     class Meta:
-        verbose_name = 'Genre'
-        verbose_name_plural = 'Genres'
-    
+        abstract = True
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
+
+    def __str__(self) -> str:
+        return str(self.name)
+    
+class Genre (BaseCategorizer):
+
+    parent = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="subgenres"
+    )
+    related_genres = models.ManyToManyField(
+        "self",
+        blank=True,
+        symmetrical=True
+    )
+
+    class Meta:
+        verbose_name = 'Genre'
+        verbose_name_plural = 'Genres'
 
     def delete(self, *args, **kwargs):
         if self.id == 1:
@@ -77,22 +97,30 @@ class Genre (models.Model):
     def is_uncategorized(self):
         return self.id == 1
 
-    def __str__(self) -> str:
-        return str(self.name)
+class Theme (BaseCategorizer):
+    class Meta:
+        verbose_name = 'Theme'
+        verbose_name_plural = 'Themes'
+
+class Format (BaseCategorizer):
+    class Meta:
+        verbose_name = 'Format'
+        verbose_name_plural = 'Formats'
 
 class Author (models.Model): 
     
-    author = models.CharField(max_length=255)
+    name = models.CharField(max_length=255)
     context = models.TextField()
-    picture = models.ImageField(upload_to="author_pictures/",blank=True,
+    picture = models.ImageField(upload_to="author_pictures/",
         validators=[
             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]),
         ])
     slug = models.SlugField(unique=True, editable=False)
-    birth_date = models.CharField(max_length=75, blank=True)
-    death_date = models.CharField(max_length=75, blank=True)
-    nationality = models.CharField(max_length=125, blank=True)
-    notable_genres = models.ManyToManyField(Genre, blank=True)
+    birth_date = models.CharField(max_length=75)
+    death_date = models.CharField(max_length=75)
+    nationality = models.CharField(max_length=125)
+    notable_genres = models.ManyToManyField(Genre)
+    notable_themes = models.ManyToManyField(Theme)
 
     def save(self, *args, **kwargs):
         """ Converts author into a valid slug"""
@@ -165,12 +193,14 @@ class Book (models.Model):
     status = models.CharField(max_length=50, choices=STATUS_OPTIONS, default="draft")
     author = models.ForeignKey(Author, on_delete=models.PROTECT)
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
+    format = models.ForeignKey(Format, on_delete=models.PROTECT)
     main_genre = models.ForeignKey(Genre,
         related_name="principal_books",
         on_delete=models.SET_DEFAULT,
         default=1
     )
-    genres = models.ManyToManyField(Genre, related_name="secondary_books", blank=True)
+    genres = models.ManyToManyField(Genre, related_name="books_from_genre")
+    themes = models.ManyToManyField(Theme, related_name="books_from_theme")
 
     def __str__(self):
         return str(self.title)

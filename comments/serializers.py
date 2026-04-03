@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from book.models import CollectedBook
-from book.serializers import CollectedBookSerializer
+from book.serializers.detail import CollectedBookSerializer
 from users.serializers import UserSerializer
 
 from .models import PersonalComment

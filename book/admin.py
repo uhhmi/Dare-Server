@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 
-from .models import Author, Book, CollectedBook, Genre, Language
+from .models import Author, Book, CollectedBook, Genre, Language, Format
 
 # Register your models here.
 
@@ -19,12 +19,17 @@ class LanguageAdmin(admin.ModelAdmin):
 @admin.register(Genre)
 class GenreAdmin(admin.ModelAdmin):
     """..."""
-    list_display = ("name",)
+    list_display = ("name", "slug", "is_active")
+
+@admin.register(Format)
+class FormatAdmin(admin.ModelAdmin):
+    """..."""
+    list_display = ("name","slug", "is_active")
 
 @admin.register(Author)
 class AuthorAdmin (admin.ModelAdmin):
     """..."""
-    list_display = ("author",)
+    list_display = ("name",)
 
 @admin.register(CollectedBook)
 class CollectedBookAdmin (admin.ModelAdmin):
