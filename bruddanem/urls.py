@@ -19,19 +19,19 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
-from django.http import JsonResponse
+from .views import health, root
 
-def health(request):
-    return JsonResponse({"status": "ok"})
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api-auth/', include('rest_framework.urls')),
-    path('auth/', include('drf_social_oauth2.urls', namespace='drf')),
+    path("", root),
+    path("health/", health),
+    path("admin/", admin.site.urls),
+    path("api-auth/", include('rest_framework.urls')),
+    path("auth/", include('drf_social_oauth2.urls', namespace='drf')),
     path("authentication/", include("users.urls", namespace="users_api")),
     path("book/", include("book.urls", namespace="book_api")),
     path("comments/", include("comments.urls", namespace="comments_api")),
-    path("health/", health)
+    
 ]
 
 if settings.DEBUG:

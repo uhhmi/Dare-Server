@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="icon" href="{% static 'favicon/favicon.ico' %}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon/favicon-32x32.png' %}" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon/favicon-16x16.png' %}" />
+  <link rel="apple-touch-icon" href="{% static 'favicon/apple-touch-icon.png' %}" />
+  <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}" />
+  
+  <link rel="stylesheet" href='{% static "css/style.css" %}'>
+
+  <title>Dare is online.</title>
+</head>
+<body>
+
+  <video  
+    id="bg-video"
+    class="desktop_video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+  >
+    <source src="{% static 'video/bg.mp4' %}" type="video/mp4">
+  </video>
+
+  <section class="bg_frame">
+    <div class="main_card">
+      <img
+        class="main_card--cogwheel" 
+        src="{% static 'svg/cogwheel.svg' %}" 
+        alt="Cogwheel" 
+        width="100" 
+        height="100"/>
+      <h1 class="main_card--title">DARE IS <span class="online">ONLINE</span>.</h1>
+    </div>
+
+    <div class="kudos_card">
+      <h2>Background image by Chandresh Uike</h2>
+      <h3>Thanks for the amazing work.</h3>
+      <a href="https://www.pexels.com/@chandresh-uike-754623426/gallery/">
+        Ver más.
+      </a>
+    </div>
+  </section>
+</body>
+</html>
