@@ -1,0 +1,139 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.desktop_video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+
+  filter: brightness(0.9) blur(0.5px);
+}
+
+.bg_frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.main_card {
+  position: relative;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+  width: 320px;
+  height: 160px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.main_card--cogwheel {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  opacity: 0.8;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.main_card--title {
+  position: relative;
+  color: white;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.main_card--title::after {
+  content: "DARE IS ONLINE.";
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: #60a5fa;
+  filter: blur(8px);
+  opacity: 0.6;
+}
+
+.online {
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.60) 0px,
+    rgba(255,255,255,0.60) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+
+  background-color: transparent;
+}
+
+.kudos_card {
+  position: fixed;
+
+  bottom: 20px;
+  right: 20px;  
+
+  width: 240px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+
+  color: white;
+
+  z-index: 2;
+}
+
+.kudos_card > * {
+  margin: 2px;
+  padding: 2px;
+}
+
+.kudos_card h2 {
+  font-size: 1.2rem;
+  opacity: 1;
+}
+
+.kudos_card h3 {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.kudos_card a {
+  text-align: right;
+
+  font-size: rem;
+  color: #539cf0;
+  text-decoration: underline;
+}
