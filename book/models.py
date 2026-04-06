@@ -201,6 +201,11 @@ class Book (models.Model):
     )
     genres = models.ManyToManyField(Genre, related_name="books_from_genre")
     themes = models.ManyToManyField(Theme, related_name="books_from_theme")
+    related_books = models.ManyToManyField(
+        "self",
+        blank=True,
+        symmetrical=True
+    )
 
     def __str__(self):
         return str(self.title)
