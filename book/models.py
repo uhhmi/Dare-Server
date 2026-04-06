@@ -8,10 +8,10 @@ from .validators import detect_jpx
 
 class Language (models.Model):  
 
-    options = {
+    options = [
         ("español", "Español"),
         ("english", "English"),
-    }
+    ]
 
     language = models.CharField(max_length=155, choices=options, unique=True)
     slug = models.SlugField(unique=True, editable=False)
@@ -144,27 +144,27 @@ def book_cover_upload_to(instance, filename):
 
 class Book (models.Model):
 
-    STATUS_OPTIONS = {
+    STATUS_OPTIONS = [
         ("draft", "Draft"),
         ("available", "Available"),
         ("restricted", "Restricted"),
         ("external", "External"),
         ("missing", "Missing")
-    }
+    ]
 
-    LICENSE_TYPE_OPTIONS = {
+    LICENSE_TYPE_OPTIONS = [
         ("public_domain", "Public Domain"),
         ("copyrighted", "Copyrighted"),
         ("restricted", "Restricted"),
         ("unknown", "Unknown")
-    }
+    ]
 
-    SOURCE_OPTIONS = {
+    SOURCE_OPTIONS = [
         ('project_gutenberg', 'Project Gutenberg'),
         ('internet_archive', 'Internet Archive'),
         ('bne', 'Biblioteca Digital Hispánica'),
         ('otros', 'Otras fuentes')
-    }
+    ]
 
     title = models.CharField(max_length=155, unique=True)
     excerpt = models.TextField()

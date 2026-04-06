@@ -18,7 +18,7 @@ class BaseComments(models.Model):
 class PersonalComment(BaseComments):
     """Personal comments model"""
 
-    PIN_TYPES = {
+    PIN_TYPES = [
         ("home", "Home"),
         ("cactus", "Cactus"),
         ("orange", "Orange"),
@@ -30,7 +30,7 @@ class PersonalComment(BaseComments):
         ("purple", "Purple"),
         ("golden", "Golden"),
         ("default", "Default")
-    }
+    ]
 
     title = models.CharField(max_length=55)
     subtitle = models.CharField(max_length=75, blank=True, null=True)

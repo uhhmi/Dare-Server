@@ -54,10 +54,12 @@ if admin:
             name="Dare_Service",
             client_type=Application.CLIENT_CONFIDENTIAL,
             authorization_grant_type=Application.GRANT_PASSWORD,
+            hash_client_secret=False,
             user=admin
         )
         print("✅ OAuth app created")
         print("Client ID:", app.client_id)
+        print("Client Secret", app.client_secret)
     else:
         print("ℹ️ OAuth app already exists")
 else:
