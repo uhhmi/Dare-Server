@@ -170,6 +170,7 @@ class Book (models.Model):
     excerpt = models.TextField()
     edition = models.CharField(max_length=255)
     release = models.PositiveIntegerField()
+    release_date = models.CharField(max_length=70, blank=True)
     license = models.CharField(max_length=500, blank=True)
     license_type = models.CharField(max_length=70, choices=LICENSE_TYPE_OPTIONS, default="unknown")
     source = models.CharField(max_length=255, blank=True, choices=SOURCE_OPTIONS)

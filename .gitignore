@@ -50,5 +50,6 @@ cert.*
 
 # --- Specifix ---
 book/utils.py
+book/fixtures/pending-entries.json
 Dare-Server.env
 Dare-Server-2.env

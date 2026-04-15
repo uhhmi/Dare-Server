@@ -359,5 +359,29 @@
       "banner_license": "Public Domain (PDM)",
       "banner_license_url": ""
     }
+  },
+  {
+    "model": "book.Genre",
+    "pk": 17,
+    "fields": {
+      "name": "Cosmic Horror",
+      "slug": "cosmic-horror",
+      "is_active": 1,
+      "parent_id": 6,
+      "picture": "genre/cosmic-horror/picture.jpg",
+      "picture_title": "The song of Los. Lambeth",
+      "picture_extra_data": "",
+      "picture_author": "William Blake",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/cosmic-horror/banner.jpg",
+      "banner_title": "Nebuchadnezzar",
+      "banner_extra_data": "https://collections.mfa.org/objects/36641",
+      "banner_author": "William Blake",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
   }
 ]
