@@ -125,13 +125,13 @@ class Author (models.Model):
     def save(self, *args, **kwargs):
         """ Converts author into a valid slug"""
         if not self.slug:
-            self.slug = slugify(self.author)
+            self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:
-        return str(self.author)
+        return str(self.name)
 
-# upload_to helpers
+# upload_to books helpers.
 def book_upload_to(instance, filename):
     if instance.author and instance.author.slug:
         return f"books/{instance.author.slug}/{filename}"

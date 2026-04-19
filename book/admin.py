@@ -29,7 +29,7 @@ class FormatAdmin(admin.ModelAdmin):
 @admin.register(Author)
 class AuthorAdmin (admin.ModelAdmin):
     """..."""
-    list_display = ("name",)
+    list_display = ("name", "slug", "nationality")
 
 @admin.register(CollectedBook)
 class CollectedBookAdmin (admin.ModelAdmin):
