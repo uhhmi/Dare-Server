@@ -2,14 +2,11 @@
 # pylint: disable=broad-exception-caught, logging-fstring-interpolation
 
 import logging
-import os
+import fitz
 import uuid
 
-from io import BytesIO
 from django.core.files.base import ContentFile
 from django.utils.text import slugify
-from pdf2image import convert_from_path
-from pdf2image.exceptions import PDFInfoNotInstalledError, PDFPageCountError
 
 # from .utils import ghostscript_available, contains_jpx, normalize_pdf
 # from PIL import Image
@@ -36,56 +33,58 @@ def generate_slug(instance, **_):
 
 def generate_cover(instance, **_):
     """Front page generator for Books, takes the first page of the Book"""
-    if not instance.cover:
-        try:
-            if not instance.book:
-                logger.warning(f"No book file attached to {instance.title}")
-                return
+    if instance.cover:
+        return
+    
+    try:
+        if not instance.book:
+            logger.warning(f"No book file attached to {instance.title}")
+            return
 
-            if not os.path.exists(instance.book.path):
-                raise FileNotFoundError(f"File not found: {instance.book.path}")
+        if not instance.book.name.lower().endswith(".pdf"):
+            raise ValueError("File is not a PDF")
+        
+        instance.book.open()
+        pdf_bytes = instance.book.read()
+        instance.book.close()
 
-            if not instance.book.path.lower().endswith('.pdf'):
-                raise ValueError(f"File is not a PDF: {instance.book.path}")
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
 
-            images = convert_from_path(
-                instance.book.path,
-                first_page=1,
-                last_page=1,
-                poppler_path=r'C:\poppler\poppler-24.08.0\Library\bin'
-            )
+        if doc.page_count == 0:
+            raise ValueError("PDF has no pages.")
+        
+        page = doc.load_page(0)
 
-            if images:
-                img = images[0]
-                img = img.resize((320, 400))
+        zoom = 2
+        matrix = fitz.Matrix(zoom, zoom)
 
-                image_io = BytesIO()
-                img.save(image_io, format="JPEG", quality=85)
-                image_file = ContentFile(image_io.getvalue())
+        pix = page.get_pixmap(matrix=matrix)
+        img_bytes = pix.tobytes("jpeg")
 
-                safe_title = "".join(
-                    c for c in instance.title if c.isalnum() or c in (' ', '-', '_')
-                ).rstrip().replace("&", "and")
-                filename = f"{safe_title}_cover.jpg"
+        doc.close()
 
-                instance.cover.save(filename, image_file)
-                logger.info(f"Successfully generated cover for {instance.title}")
+        safe_title = "".join(
+            c for c in instance.title if c.isalnum() or c in (" ", "-", "_")
+        ).rstrip().replace("&", "and") or "book"
+        
+        filename = f"{safe_title}_cover.jpg"
 
-        except PDFPageCountError as e:
-            logger.error(f"PDF page count error for {instance.title}: {e}")
+        instance.cover.save(filename, ContentFile(img_bytes), save=False)
+        instance.save(update_fields=["cover"])
+        
+        logger.info(f"Successfully generated cover for {instance.title}")
 
-        except PDFInfoNotInstalledError as e:
-            logger.error(f"Poppler not installed properly: {e}")
+    except fitz.FileDataError as e:
+        logger.error(f"Corrupted PDF for {instance.title}: {e}")
 
-        except FileNotFoundError as e:
-            logger.error(f"File not found: {e}")
+    except FileNotFoundError as e:
+        logger.error(f"File not found: {e}")
 
-        except ValueError as e:
-            logger.error(f"Invalid file type: {e}")
+    except ValueError as e:
+        logger.error(f"Invalid PDF content for {instance.title}: {e}")
 
-        except Exception as e:
-            logger.error(f"Unexpected error processing {instance.title}: {e}")
-
+    except Exception as e:
+        logger.error(f"Unexpected error processing {instance.title}: {e}")
 
 def delete_book(instance, **_):
     """ delete the book file if instance deleted """
