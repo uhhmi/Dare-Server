@@ -18,15 +18,12 @@ class ListView (ListAPIView):
     serializer_class = simple.BookSimpleSerializer
 
     def list(self, request, *args, **kwargs):
-        rando_genres = (
-            Genre.objects
-                .filter(parent__isnull=True,)
-                .exclude(pk__in=[1, 2])
-                .order_by("?")[:3]
-        )
+        
+        genres = (Genre.objects.filter(slug__in=["tragedy", "comedy", "horror"]))
+
         data = []
 
-        for genre in rando_genres:
+        for genre in genres:
             books = Book.objects.filter(main_genre=genre)[:9]
             serializer = self.get_serializer(books, many=True)
 
@@ -209,6 +206,7 @@ class ItemsDetailView (ListAPIView):
                 query |= (
                     Q(main_genre__slug__iexact=genre) |
                     Q(themes__slug__iexact=genre) |
+                    Q(genres__slug__iexact=genre) |
                     Q(format__slug__iexact=genre)
                 )
 
