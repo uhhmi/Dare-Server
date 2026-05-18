@@ -383,5 +383,53 @@
       "banner_license": "Public Domain (PDM)",
       "banner_license_url": ""
     }
+  },
+  {
+    "model": "book.Genre",
+    "pk": 18,
+    "fields": {
+      "name": "Romance",
+      "slug": "romance",
+      "is_active": 1,
+      "parent_id": null,
+      "picture": "genre/romance/picture.jpg",
+      "picture_title": "The Kiss (Der Kuß)",
+      "picture_extra_data": "",
+      "picture_author": "Gustav Klimt",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/romance/banner.jpg",
+      "banner_title": "Paolo e Francesca, 1840r",
+      "banner_extra_data": "",
+      "banner_author": "Michelangelo Grigoletti",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Genre",
+    "pk": 19,
+    "fields": {
+      "name": "Ficción Fantástica",
+      "slug": "ficcion-fantastica",
+      "is_active": 1,
+      "parent_id": null,
+      "picture": "genre/ficcion-fantastica/picture.jpg",
+      "picture_title": "Capriccio con rovine ed edifici classici",
+      "picture_extra_data": "",
+      "picture_author": "Canaletto",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/ficcion-fantastica/banner.jpg",
+      "banner_title": "El sueño de la razón produce monstruos",
+      "banner_extra_data": "",
+      "banner_author": "Francisco Goya",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
   }
 ]

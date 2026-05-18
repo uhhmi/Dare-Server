@@ -182,5 +182,97 @@
       "banner_license": "Public Domain (PDM)",
       "banner_license_url": "https://www.kansallisgalleria.fi/fi/object/388446"
     }
+  },
+  {
+    "model": "book.Theme",
+    "pk": 9,
+    "fields": {
+      "name": "Love",
+      "slug": "love",
+      "is_active": 1,
+      "picture": "theme/love/picture.jpg",
+      "picture_title": "Narcissus",
+      "picture_extra_data": "",
+      "picture_author": "Caravaggio",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/romance/banner.jpg",
+      "banner_title": "First meeting of Dante and Beatrice",
+      "banner_extra_data": "",
+      "banner_author": "Raffaele Giannetti",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Theme",
+    "pk": 10,
+    "fields": {
+      "name": "Identity",
+      "slug": "identity",
+      "is_active": 1,
+      "picture": "theme/identity/picture.jpg",
+      "picture_title": "Girl at the Mirror",
+      "picture_extra_data": "",
+      "picture_author": "David Muirhead",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "theme/identity/banner.jpg",
+      "banner_title": "Las Meninas",
+      "banner_extra_data": "",
+      "banner_author": "Diego Velázquez",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Theme",
+    "pk": 11,
+    "fields": {
+      "name": "Teology",
+      "slug": "teology",
+      "is_active": 1,
+      "picture": "theme/teology/picture.jpg",
+      "picture_title": "Mandala of Amitayus",
+      "picture_extra_data": "",
+      "picture_author": "19th century Tibetan school",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "theme/teology/banner.jpg",
+      "banner_title": "The Garden of Earthly Delights (Lower right quarter)",
+      "banner_extra_data": "",
+      "banner_author": "Hieronymus Bosch",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Theme",
+    "pk": 11,
+    "fields": {
+      "name": "Metaphysics",
+      "slug": "metaphysics",
+      "is_active": 1,
+      "picture": "theme/metaphysics/picture.jpg",
+      "picture_title": "Relativity",
+      "picture_extra_data": "",
+      "picture_author": "M.C. Escher",
+      "picture_source": "Wikipedia",
+      "picture_license": "Public Domain (PDM), Restrictions apply",
+      "picture_license_url": "",
+      "banner": "theme/metaphysics/banner.jpg",
+      "banner_title": "The Garden of Earthly Delights (Lower right quarter)",
+      "banner_extra_data": "",
+      "banner_author": "Hieronymus Bosch",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
   }
 ]

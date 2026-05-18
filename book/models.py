@@ -6,6 +6,28 @@ from .validators import detect_jpx
 
 # Create your models here.
 
+STATUS_OPTIONS = [
+        ("draft", "Draft"),
+        ("available", "Available"),
+        ("restricted", "Restricted"),
+        ("external", "External"),
+        ("missing", "Missing")
+    ]
+
+LICENSE_TYPE_OPTIONS = [
+    ("public_domain", "Public Domain"),
+    ("copyrighted", "Copyrighted"),
+    ("restricted", "Restricted"),
+    ("unknown", "Unknown")
+]
+
+SOURCE_OPTIONS = [
+    ('project_gutenberg', 'Project Gutenberg'),
+    ('internet_archive', 'Internet Archive'),
+    ('bne', 'Biblioteca Digital Hispánica'),
+    ('otros', 'Otras fuentes')
+]
+
 class Language (models.Model):  
 
     options = [
@@ -24,6 +46,8 @@ class Language (models.Model):
 
     def __str__(self) -> str:
         return str(self.language)
+    
+# section: -- Categories --.
     
 def categorizer_upload_to (instance, filename):
     """ Generic upload_to helper: Genre, Theme and Format. """
@@ -107,6 +131,8 @@ class Format (BaseCategorizer):
         verbose_name = 'Format'
         verbose_name_plural = 'Formats'
 
+# section: -- Author --.
+
 class Author (models.Model): 
     
     name = models.CharField(max_length=255)
@@ -130,6 +156,8 @@ class Author (models.Model):
 
     def __str__(self) -> str:
         return str(self.name)
+    
+# section: -- Books & Poems --.
 
 # upload_to books helpers.
 def book_upload_to(instance, filename):
@@ -143,29 +171,6 @@ def book_cover_upload_to(instance, filename):
     return f"book_covers/unknown/{filename}"
 
 class Book (models.Model):
-
-    STATUS_OPTIONS = [
-        ("draft", "Draft"),
-        ("available", "Available"),
-        ("restricted", "Restricted"),
-        ("external", "External"),
-        ("missing", "Missing")
-    ]
-
-    LICENSE_TYPE_OPTIONS = [
-        ("public_domain", "Public Domain"),
-        ("copyrighted", "Copyrighted"),
-        ("restricted", "Restricted"),
-        ("unknown", "Unknown")
-    ]
-
-    SOURCE_OPTIONS = [
-        ('project_gutenberg', 'Project Gutenberg'),
-        ('internet_archive', 'Internet Archive'),
-        ('bne', 'Biblioteca Digital Hispánica'),
-        ('otros', 'Otras fuentes')
-    ]
-
     title = models.CharField(max_length=155, unique=True)
     excerpt = models.TextField()
     edition = models.CharField(max_length=255)
@@ -210,6 +215,26 @@ class Book (models.Model):
 
     def __str__(self):
         return str(self.title)
+    
+# Format Poem getter.
+def get_default_format():
+    try:
+        return Format.objects.get(name="Poetry").id
+    except Format.DoesNotExist:
+        first = Format.objects.first()
+        return first.id if first else None
+ 
+class Poem (models.Model):
+    title = models.CharField(max_length=155, unique=True)
+    poem = models.TextField()
+    release = models.PositiveIntegerField()
+    release_date = models.CharField(max_length=70, blank=True)
+    slug = models.SlugField(max_length=200, unique=True, editable=False)
+    status = models.CharField(max_length=50, choices=STATUS_OPTIONS, default="draft")
+    author = models.ForeignKey(Author, on_delete=models.PROTECT)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
+    format = models.ForeignKey(Format, default=get_default_format, on_delete=models.PROTECT)
+    themes = models.ManyToManyField(Theme, related_name="poems_from_theme")
 
 class CollectedBook(models.Model):
     """Users Collected Books"""
