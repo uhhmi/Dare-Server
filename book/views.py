@@ -8,7 +8,7 @@ from rest_framework.response import Response
 
 from users.authentications import CookieOAuth2Authentication, SoftCookieOAuth2Authentication
 
-from django.db.models import Q
+from django.db.models import Q, Case, When, Value, IntegerField
 from .serializers import simple, detail
 from .models import Book, Author, CollectedBook, Genre, Theme, Format
 
@@ -149,6 +149,21 @@ class ItemsView (ListAPIView):
     serializer_class = detail.BookSerializer
     queryset = Book.objects.none()
 
+    def ranked_search(self, queryset, field, search):
+        return (
+            queryset
+                .filter(**{f"{field}__icontains": search})
+                .annotate(
+                    rank=Case(
+                        When(**{f"{field}__iexact": search}, then=Value(0)),
+                        When(**{f"{field}__istartswith": search}, then=Value(1)),
+                        default=Value(2),
+                        output_field=IntegerField(),
+                    )
+                )
+                .order_by("rank", field)
+        )
+    
     def list(self, *args, **kwargs): 
 
         search = self.request.query_params.get("search")
@@ -160,12 +175,13 @@ class ItemsView (ListAPIView):
             "authors": [],
             "genres": []
         }
+
         if search:
-
-            book_qs = Book.objects.filter(title__icontains=search)[:10] 
-            author_qs = Author.objects.filter(name__icontains=search)[:5]
-            genre_qs = Genre.objects.filter(name__icontains=search).exclude(id__in=[1, 2])[:5]
-
+            
+            book_qs = self.ranked_search(Book.objects.all(), "title", search)[:7]
+            author_qs = self.ranked_search(Author.objects.all(), "name", search)[:5]
+            genre_qs = self.ranked_search(Genre.objects.exclude(id__in=[1, 2]), "name", search)[:5]
+    
             results["books"] = simple.BookSimpleSerializer(book_qs, many=True, context=ctx).data
             results["authors"] = simple.AuthorSimpleSerializer(author_qs, many=True, context=ctx).data
             results["genres"] = simple.GenreSimpleSerializer(genre_qs, many=True, context=ctx).data
