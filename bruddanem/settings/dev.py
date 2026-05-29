@@ -11,8 +11,12 @@ INSTALLED_APPS += ["django_extensions"] # SSL
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': "db.sqlite3",
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': "dare",
+        'USER': "uhmi",
+        'PASSWORD': "cameron29112001d",
+        'HOST': "localhost",
+        'PORT': "5432",
     }
 }
 
