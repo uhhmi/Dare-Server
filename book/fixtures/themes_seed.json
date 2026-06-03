@@ -4,6 +4,7 @@
     "pk": 1,
     "fields": {
       "name": "Psychological",
+      "name_es": "Psicológico",
       "slug": "psychological",
       "is_active": 1,
       "picture": "theme/psychological/picture.jpg",
@@ -27,6 +28,7 @@
     "pk": 2,
     "fields": {
       "name": "Philosophical",
+      "name_es": "Filosófico",
       "slug": "philosophical",
       "is_active": 1,
       "picture": "theme/philosophical/picture.jpg",
@@ -50,6 +52,7 @@
     "pk": 3,
     "fields": {
       "name": "Laboral",
+      "name_es": "Laboral",
       "slug": "laboral",
       "is_active": 1,
       "picture": "theme/laboral/picture.jpg",
@@ -73,6 +76,7 @@
     "pk": 4,
     "fields": {
       "name": "Existentialism",
+      "name_es": "Existencialismo",
       "slug": "existentialism",
       "is_active": 1,
       "picture": "theme/existentialism/picture.jpg",
@@ -96,6 +100,7 @@
     "pk": 5,
     "fields": {
       "name": "Allegory",
+      "name_es": "Alegoría",
       "slug": "allegory",
       "is_active": 1,
       "picture": "theme/allegory/picture.jpg",
@@ -119,6 +124,7 @@
     "pk": 6,
     "fields": {
       "name": "Political",
+      "name_es": "Político",
       "slug": "political",
       "is_active": 1,
       "picture": "theme/political/picture.jpg",
@@ -142,6 +148,7 @@
     "pk": 7,
     "fields": {
       "name": "Decadence",
+      "name_es": "Decadencia",
       "slug": "decadence",
       "is_active": 1,
       "picture": "theme/decadence/picture.jpg",
@@ -165,6 +172,7 @@
     "pk": 8,
     "fields": {
       "name": "Epic",
+      "name_es": "Épico",
       "slug": "epic",
       "is_active": 1,
       "picture": "theme/epic/picture.jpg",
@@ -188,6 +196,7 @@
     "pk": 9,
     "fields": {
       "name": "Love",
+      "name_es": "Amor",
       "slug": "love",
       "is_active": 1,
       "picture": "theme/love/picture.jpg",
@@ -211,6 +220,7 @@
     "pk": 10,
     "fields": {
       "name": "Identity",
+      "name_es": "Identidad",
       "slug": "identity",
       "is_active": 1,
       "picture": "theme/identity/picture.jpg",
@@ -234,6 +244,7 @@
     "pk": 11,
     "fields": {
       "name": "Teology",
+      "name_es": "Teología",
       "slug": "teology",
       "is_active": 1,
       "picture": "theme/teology/picture.jpg",
@@ -257,6 +268,7 @@
     "pk": 11,
     "fields": {
       "name": "Metaphysics",
+      "name_es": "Metafísica",
       "slug": "metaphysics",
       "is_active": 1,
       "picture": "theme/metaphysics/picture.jpg",

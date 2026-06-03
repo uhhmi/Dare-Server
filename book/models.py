@@ -57,7 +57,8 @@ def categorizer_upload_to (instance, filename):
     return f"{model_name}/{slug}/{filename}"
     
 class BaseCategorizer (models.Model):
-    name = models.CharField(max_length=55, unique=True)
+    name = models.CharField(max_length=75, unique=True)
+    name_es = models.CharField(max_length=75, blank=True)
     description = models.TextField(blank=True)
     slug = models.SlugField(unique=True, editable=False, db_index=True)
     is_active = models.BooleanField(default=True)
@@ -93,6 +94,12 @@ class BaseCategorizer (models.Model):
     def __str__(self) -> str:
         return str(self.name)
     
+class BaseAlias(models.Model):
+    name = models.CharField(max_length=100)
+
+    class Meta:
+        abstract = True    
+
 class Genre (BaseCategorizer):
 
     parent = models.ForeignKey(
@@ -121,15 +128,36 @@ class Genre (BaseCategorizer):
     def is_uncategorized(self):
         return self.id == 1
 
+class GenreAlias(BaseAlias):
+    genre = models.ForeignKey(
+        Genre,
+        related_name="aliases",
+        on_delete=models.CASCADE
+    )
+
 class Theme (BaseCategorizer):
     class Meta:
         verbose_name = 'Theme'
         verbose_name_plural = 'Themes'
 
+class ThemeAlias(BaseAlias):
+    theme = models.ForeignKey(
+        Theme,
+        related_name="aliases",
+        on_delete=models.CASCADE
+    )
+
 class Format (BaseCategorizer):
     class Meta:
         verbose_name = 'Format'
         verbose_name_plural = 'Formats'
+
+class FormatAlias(BaseAlias):
+    format = models.ForeignKey(
+        Format,
+        related_name="aliases",
+        on_delete=models.CASCADE
+    )
 
 # section: -- Author --.
 
@@ -197,7 +225,10 @@ class Book (models.Model):
     )
     slug = models.SlugField(max_length=200, unique=True, editable=False)
     status = models.CharField(max_length=50, choices=STATUS_OPTIONS, default="draft")
-    author = models.ForeignKey(Author, on_delete=models.PROTECT)
+    author = models.ForeignKey(Author,
+        related_name="books", 
+        on_delete=models.PROTECT
+    )
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     format = models.ForeignKey(Format, on_delete=models.PROTECT)
     main_genre = models.ForeignKey(Genre,
@@ -235,6 +266,14 @@ class Poem (models.Model):
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     format = models.ForeignKey(Format, default=get_default_format, on_delete=models.PROTECT)
     themes = models.ManyToManyField(Theme, related_name="poems_from_theme")
+    related_poems = models.ManyToManyField(
+        "self",
+        blank=True,
+        symmetrical=True
+    )
+
+    def __str__(self):
+        return str(self.title)
 
 class CollectedBook(models.Model):
     """Users Collected Books"""

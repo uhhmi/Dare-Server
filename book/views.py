@@ -3,12 +3,13 @@
 from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView, DestroyAPIView
 
 from rest_framework import status
-from rest_framework.exceptions import ValidationError, NotFound
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from users.authentications import CookieOAuth2Authentication, SoftCookieOAuth2Authentication
 
 from django.db.models import Q, Case, When, Value, IntegerField
+from django.contrib.postgres.search import SearchVector, SearchQuery, SearchRank
 from .serializers import simple, detail
 from .models import Book, Author, CollectedBook, Genre, Theme, Format
 
@@ -141,7 +142,7 @@ class CategoriesView (ListAPIView):
 #         return queryset
 
 
-class ItemsView (ListAPIView):
+class SearchView (ListAPIView):
     """
         Return mixed items: books, authors and genres (maybe a whole array of categories LATER)
         in simple format, intended for searchbars.
@@ -150,9 +151,24 @@ class ItemsView (ListAPIView):
     queryset = Book.objects.none()
 
     def ranked_search(self, queryset, field, search):
+
+        model = queryset.model._meta.model_name
+
+        match model:
+            case "book":
+                fields = [field, "author__name", "main_genre__name"]
+            case "author":
+                fields = [field, "books__title"]
+            case "genre":
+                fields = [field, "principal_books__title"]
+            case _:
+                fields = [field]
+   
+        vector = SearchVector(*fields)
+        query = SearchQuery(search)
+
         return (
             queryset
-                .filter(**{f"{field}__icontains": search})
                 .annotate(
                     rank=Case(
                         When(**{f"{field}__iexact": search}, then=Value(0)),
@@ -161,7 +177,10 @@ class ItemsView (ListAPIView):
                         output_field=IntegerField(),
                     )
                 )
-                .order_by("rank", field)
+                .annotate(search_rank=SearchRank(vector, query))
+                .filter(search_rank__gt=0)
+                .distinct()
+                .order_by("rank", "-search_rank")
         )
     
     def list(self, *args, **kwargs): 
@@ -170,85 +189,62 @@ class ItemsView (ListAPIView):
 
         ctx = self.get_serializer_context()
 
-        results = {
-            "books": [],
-            "authors": [],
-            "genres": []
-        }
-
         if search:
             
-            book_qs = self.ranked_search(Book.objects.all(), "title", search)[:7]
-            author_qs = self.ranked_search(Author.objects.all(), "name", search)[:5]
-            genre_qs = self.ranked_search(Genre.objects.exclude(id__in=[1, 2]), "name", search)[:5]
-    
-            results["books"] = simple.BookSimpleSerializer(book_qs, many=True, context=ctx).data
-            results["authors"] = simple.AuthorSimpleSerializer(author_qs, many=True, context=ctx).data
-            results["genres"] = simple.GenreSimpleSerializer(genre_qs, many=True, context=ctx).data
-        
-        return Response(results)
+            book_qs = self.ranked_search(Book.objects.all(), "title", search)
+            author_qs = self.ranked_search(Author.objects.all(), "name", search)
+            genre_qs = self.ranked_search(Genre.objects.exclude(id__in=[1, 2]), "name", search)
 
-class ItemsDetailView (ListAPIView):
+            books = simple.BookSimpleSerializer(book_qs, many=True, context=ctx).data
+            authors = simple.AuthorSimpleSerializer(author_qs, many=True, context=ctx).data
+            genres = simple.GenreSimpleSerializer(genre_qs, many=True, context=ctx).data
+        
+            results = books + authors + genres
+
+            results.sort(
+                key=lambda item: (
+                    item["rank"],
+                    -item["search_rank"]
+                )
+            )
+
+        return Response(results if search else [])
+    
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        if self.request.user:
+            context['user'] = self.request.user
+        return context
+    
+class AuthorBooksView (ListAPIView):
     authentication_classes = [SoftCookieOAuth2Authentication]
     serializer_class = detail.BookSerializer
     queryset = Book.objects.none()
+
+    def get_queryset(self):
+        author_slug = self.kwargs.get("slug")
+        return Book.objects.filter(author__slug=author_slug)
     
-    def list(self, request, *args, **kwargs):
-        
-        search = self.request.query_params.get("search")
-        genres = self.request.query_params.getlist("genre")
-        author = self.request.query_params.get("author")
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        if self.request.user:
+            context['user'] = self.request.user
+        return context
+    
+class CategoryBooksView (ListAPIView):
+    authentication_classes = [SoftCookieOAuth2Authentication]
+    serializer_class = detail.BookSerializer
+    queryset = Book.objects.none()
 
-        results = {
-            "books": [],
-            "authors": [],
-            "genres": []
-        }
-
-        if search:
-            book_qs = Book.objects.filter(title__icontains=search)
-            results["books"] = (
-                detail.BookSerializer(
-                    book_qs, many=True, context=self.get_serializer_context()).data
-            )
-
-        # Requested items based of category: genre 
-        elif genres:
-            if len(genres) > 3:
-                raise ValidationError("Maximum 3 genres allowed")
-            
-            query = Q()
-            for genre in genres:
-                query |= (
-                    Q(main_genre__slug__iexact=genre) |
-                    Q(themes__slug__iexact=genre) |
-                    Q(genres__slug__iexact=genre) |
-                    Q(format__slug__iexact=genre)
-                )
-
-            book_qs = (
-                Book.objects
-                .filter(query)
-                .select_related("author", "main_genre", "format")
-                .prefetch_related("themes")
-                .distinct()
-            )
-
-            results["books"] = ( 
-                detail.BookSerializer
-                    (book_qs, many=True, context=self.get_serializer_context()).data
-            )
-        
-        # If request comes from Author page
-        elif author:
-            book_qs = Book.objects.filter(author__name__exact=author)
-            results["books"] = ( 
-                detail.BookSerializer
-                    (book_qs, many=True, context=self.get_serializer_context()).data
-            )
-        
-        return Response(results)
-
+    def get_queryset(self):
+        category_slug = self.kwargs.get("slug")
+        return Book.objects.filter(
+            Q(main_genre__slug=category_slug) |
+            Q(themes__slug=category_slug) |
+            Q(genres__slug=category_slug) |
+            Q(format__slug=category_slug)
+        ).distinct()
+    
     def get_serializer_context(self):
         context = super().get_serializer_context()
         if self.request.user:
