@@ -16,4 +16,4 @@ class DetailSerializer(serializers.ModelSerializer):
 
 class CategorySimpleSerializer(serializers.ModelSerializer):
     class Meta:
-        fields = ("id", "name", "picture", "banner", "description", "slug", "is_active")
+        fields = ("id", "name", "name_es", "picture", "banner", "description", "slug", "is_active")

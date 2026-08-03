@@ -45,6 +45,7 @@ class AuthorSimpleSerializer (serializers.ModelSerializer):
         fields = NameSlugImageSerializer.Meta.fields + ( # quick note for myself 
             "birth_date",                                # here you're already in model author
             "death_date",                                # so its not neccesary to fetch it with author.birth_date
+            "nationality",
             "rank",                                      # computed value
             "search_rank",                               # computed value
             "type"                                       # computed value
@@ -63,4 +64,7 @@ class BookSimpleSerializer (serializers.ModelSerializer):
         
     class Meta:
         model = Book
-        fields = ("id", "title", "cover", "release", "slug", "author", "language", "rank", "search_rank", "type")
+        fields = (
+            "id", "title", "cover", "release", "release_date", 
+            "slug", "author", "language", "rank", "search_rank", "type"
+        )

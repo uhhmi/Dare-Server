@@ -449,5 +449,55 @@
       "banner_license": "Public Domain (PDM)",
       "banner_license_url": ""
     }
+  },
+  {
+    "model": "book.Genre",
+    "pk": 20,
+    "fields": {
+      "name": "Romanticism",
+      "name_es": "Romanticismo" ,
+      "slug": "romanticism",
+      "is_active": 1,
+      "parent_id": null,
+      "picture": "genre/romanticism/picture.jpg",
+      "picture_title": "The hiker above the sea of fog",
+      "picture_extra_data": "",
+      "picture_author": "Caspar David Friedrich",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/romanticism/banner.jpg",
+      "banner_title": "Light and Colour (Goethe's Theory)",
+      "banner_extra_data": "",
+      "banner_author": "J. M. W. Turner",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
+  },
+  {
+    "model": "book.Genre",
+    "pk": 21,
+    "fields": {
+      "name": "Adventure",
+      "name_es": "Aventura" ,
+      "slug": "adventure",
+      "is_active": 1,
+      "parent_id": null,
+      "picture": "genre/adventure/picture.jpg",
+      "picture_title": "Monk by the Sea",
+      "picture_extra_data": "",
+      "picture_author": "Caspar David Friedrich",
+      "picture_source": "Wikimedia Commons",
+      "picture_license": "Public Domain (PDM)",
+      "picture_license_url": "",
+      "banner": "genre/adventure/banner.jpg",
+      "banner_title": "Snow Storm: Steam-Boat off a Harbour's Mouth",
+      "banner_extra_data": "",
+      "banner_author": "J. M. W. Turner",
+      "banner_source": "Wikimedia Commons",
+      "banner_license": "Public Domain (PDM)",
+      "banner_license_url": ""
+    }
   }
 ]

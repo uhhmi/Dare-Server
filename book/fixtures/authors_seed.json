@@ -39,7 +39,7 @@
       "slug": "george-orwell",
       "birth_date": "25 June 1903",
       "death_date": "21 January 1950",
-      "nationality": "British",
+      "nationality": "English",
       "notable_genres": [11, 7],
       "notable_themes": [6, 3]
     }
@@ -54,7 +54,7 @@
       "slug": "h-g-wells",
       "birth_date": "21 September 1866",
       "death_date": "13 August 1946",
-      "nationality": "British",
+      "nationality": "English",
       "notable_genres": [7],
       "notable_themes": [1]
     }
@@ -69,7 +69,7 @@
       "slug": "h-p-lovecraft",
       "birth_date": "20 August 1890",
       "death_date": "15 March 1937",
-      "nationality": "American",
+      "nationality": "U.S. Citizen",
       "notable_genres": [6, 9],
       "notable_themes": [1]
     }
@@ -99,7 +99,7 @@
       "slug": "lewis-carroll",
       "birth_date": "27 January 1832",
       "death_date": "14 January 1898",
-      "nationality": "British",
+      "nationality": "English",
       "notable_genres": [8, 13, 3],
       "notable_themes": []
     }
@@ -114,7 +114,7 @@
       "slug": "mary-wollstonecraft-shelley",
       "birth_date": "30 August 1797",
       "death_date": "1 February 1851",
-      "nationality": "British",
+      "nationality": "English",
       "notable_genres": [6, 9, 7],
       "notable_themes": [1]
     }
@@ -144,7 +144,7 @@
       "slug": "william-golding",
       "birth_date": "19 September 1911",
       "death_date": "19 June 1993",
-      "nationality": "British",
+      "nationality": "English",
       "notable_genres": [],
       "notable_themes": [5]
     }
@@ -162,6 +162,36 @@
       "nationality": "English",
       "notable_genres": [4, 5],
       "notable_themes": []
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 12,
+    "fields": {
+      "name": "Herman Melville",
+      "context": "Herman Melville was an American novelist, short story writer, and poet best known for Moby-Dick. Drawing from his experiences at sea, his works explore obsession, fate, human nature, and the struggle between humanity and the unknown. Although little recognized during his lifetime, he is now regarded as one of the greatest figures in American literature.",
+      "picture": "authors_picture/herman-melville.jpg",
+      "slug": "herman-melville",
+      "birth_date": "1 August, 1819",
+      "death_date": "28 September, 1891",
+      "nationality": "U.S. Citizen",
+      "notable_genres": [4, 5],
+      "notable_themes": [2, 4, 5, 10]
+    }
+  },
+  {
+    "model": "book.Author",
+    "pk": 13,
+    "fields": {
+      "name": "Miguel de Cervantes Saavedra",
+      "context": "Miguel de Cervantes fue un escritor español, considerado una de las figuras más importantes de la literatura universal. Es célebre por Don Quijote de la Mancha, obra que revolucionó la narrativa moderna al combinar humor, sátira y reflexión sobre la realidad y la imaginación. Su legado lo ha consolidado como uno de los autores más influyentes de todos los tiempos.",
+      "picture": "authors_picture/miguel-de-cervantes-saavedra.jpg",
+      "slug": "miguel-de-cervantes",
+      "birth_date": "29 Septiembre, 1547",
+      "death_date": "22 Abril, 1616",
+      "nationality": "Español",
+      "notable_genres": [4, 18, 10],
+      "notable_themes": [4, 10]
     }
   }
 ]

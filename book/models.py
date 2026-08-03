@@ -232,6 +232,8 @@ class Book (models.Model):
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     format = models.ForeignKey(Format, on_delete=models.PROTECT)
     main_genre = models.ForeignKey(Genre,
+        null=False,
+        blank=False,
         related_name="principal_books",
         on_delete=models.SET_DEFAULT,
         default=1

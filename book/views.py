@@ -156,11 +156,11 @@ class SearchView (ListAPIView):
 
         match model:
             case "book":
-                fields = [field, "author__name", "main_genre__name"]
+                fields = [field, "author__name", "main_genre__name", "main_genre__name_es"]
             case "author":
                 fields = [field, "books__title"]
             case "genre":
-                fields = [field, "principal_books__title"]
+                fields = [field, "name_es", "principal_books__title"]
             case _:
                 fields = [field]
    
