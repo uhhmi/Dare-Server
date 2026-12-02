@@ -12,11 +12,11 @@ INSTALLED_APPS += ["django_extensions"] # SSL
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': "dare",
-        'USER': "postgres",
-        'PASSWORD': "080808",
-        'HOST': "localhost",
-        'PORT': "5432",
+        'NAME': os.environ.get("LOCAL_DB_NAME"),
+        'USER': os.environ.get("LOCAL_DB_USER"),
+        'PASSWORD': os.environ.get("LOCAL_DB_PASSWORD"),
+        'HOST': os.environ.get("LOCAL_DB_HOST"),
+        'PORT': os.environ.get("LOCAL_DB_PORT"),
     }
 }
 
