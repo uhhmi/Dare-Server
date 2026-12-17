@@ -31,7 +31,6 @@ urlpatterns = [
     path("authentication/", include("users.urls", namespace="users_api")),
     path("book/", include("book.urls", namespace="book_api")),
     path("comments/", include("comments.urls", namespace="comments_api")),
-    
 ]
 
 if settings.DEBUG:

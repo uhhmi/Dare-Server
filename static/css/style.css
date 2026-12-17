@@ -1,140 +1,311 @@
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  overflow: hidden;
+:root {
+    /* =========================
+       COLORS
+    ========================= */
+
+    --color-100: #FAF8F4;
+    --color-200: #F05B45;
+    --color-300: #1F3123;
+    --color-400: #9A560A;
+    --color-500: #211715;
+    --color-600: #FAF8F4;
+    --color-700: #CFAC7F;
+
+    /* =========================
+       TYPOGRAPHY
+    ========================= */
+
+    --font-castoro: "Castoro Titling", serif;
+    --font-ballet: "Ballet", cursive;
+    --font-bodoni: "Bodoni Moda", serif;
+    --font-josefin: "Josefin Sans", sans-serif; 
+
+    /* Font sizes */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+
+    /* =========================
+       SPACING
+    ========================= */
+
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* =========================
+       BORDERS & SHADOWS
+    ========================= */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 10%);
 }
 
-.desktop_video {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
+/* =========================
+   GLOBAL STYLES
+========================= */
 
-  filter: brightness(0.9) blur(0.5px);
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-.bg_frame {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100vh;
+body {
+    margin: 0;
+    background-color: var(--color-100);
+    color: var(--color-500);
+    font-family: var(--font-josefin);
+    line-height: 1.5;
 }
 
-.main_card {
-  position: relative;
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-
-  width: 320px;
-  height: 160px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
-
-  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+h1, h2, h3, h4, p, ul {
+    margin: 0;
+    padding: 0;
 }
 
-.main_card--cogwheel {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  opacity: 0.8;
-  animation: spin 6s linear infinite;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
-.main_card--title {
-  position: relative;
-  color: white;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  text-align: center;
+h1 {
+    font-family: var(--font-ballet);
+    font-size: 3.5rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-500);
 }
 
-.main_card--title::after {
-  content: "DARE IS ONLINE.";
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  color: #60a5fa;
-  filter: blur(8px);
-  opacity: 0.6;
+h2, h3, h4 {
+    font-family: var(--font-bodoni);
 }
 
-.online {
-  padding: 4px 10px;
-  border-radius: 6px;
-  color: white;
-
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255,255,255,0.60) 0px,
-    rgba(255,255,255,0.60) 2px,
-    transparent 2px,
-    transparent 6px
-  );
-
-  background-color: transparent;
+h2 {
+    font-size: clamp(var(--font-size-3xl), 4vw, 3.25rem);
+    line-height: 1.15;
 }
 
-.kudos_card {
-  position: fixed;
-
-  bottom: 20px;
-  right: 20px;  
-
-  width: 240px;
-  padding: 16px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-
-  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-
-  color: white;
-
-  z-index: 2;
+h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 400;
 }
 
-.kudos_card > * {
-  margin: 2px;
-  padding: 2px;
+h4 {
+    font-size: var(--font-size-lg);
+    color: var(--color-300);
 }
 
-.kudos_card h2 {
-  font-size: 1.2rem;
-  opacity: 1;
+/* =========================
+   LAYOUT
+========================= */
+
+.container {
+    width: min(100% - 3rem, 70rem);
+    margin-inline: auto;
 }
 
-.kudos_card h3 {
-  font-size: 1rem;
-  opacity: 0.8;
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-.kudos_card a {
-  text-align: right;
+.main-layout__color {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    background: var(--color-200);
+    margin-bottom: 5rem;
+}
 
-  font-size: rem;
-  color: #539cf0;
-  text-decoration: underline;
+.main-layout__navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding-block: var(--spacing-lg);
+}
+
+.main-layout__navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xl);
+    list-style: none;
+    font-size: var(--font-size-lg);
+}
+
+.main-layout__hero {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-2xl);
+    padding-block: var(--spacing-xl);
+}
+
+.hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+}
+
+.hero__image {
+    justify-self: center;
+    width: 100%;
+    max-height: 50vh;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    background: var(--color-300);
+    color: var(--color-100);
+    line-height: 1.5rem;
+}
+
+.github-icon {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+.button:hover {
+    background: var(--color-500);
+}
+
+.main-layout__foot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+    padding-block: var(--spacing-xl) var(--spacing-2xl);
+}
+
+
+@media (max-width: 720px) {
+    .main-layout__hero,
+    .main-layout__foot {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   ENDPOINTS
+========================= */
+
+.endpoints {
+    padding-block: var(--spacing-xl);
+}
+
+.endpoints__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.endpoint {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: 2px solid var(--color-700);
+}
+
+.endpoint h4 a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.endpoint code {
+    margin-top: auto;
+    font-size: var(--font-size-sm);
+    color: var(--color-400);
+    overflow-wrap: anywhere;
+}
+
+.endpoints > h3 {
+    margin-top: var(--spacing-2xl);
+}
+
+.endpoints__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+.endpoint {
+    min-width: 0;
+}
+
+.endpoint pre {
+    margin: auto 0 0;
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    background: var(--color-500);
+}
+
+.endpoint pre code {
+    color: var(--color-100);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.main-layout__foot {
+    display: block;
+    height: auto;
+    margin-top: var(--spacing-2xl);
+    padding-block: var(--spacing-2xl);
+    background: var(--color-300);
+    color: var(--color-100);
+}
+
+.foot__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--spacing-lg);
+}
+
+.foot__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border: 2px dashed var(--color-700);
+    text-align: center;
+}
+
+.foot__card h4 {
+    font-family: var(--font-ballet);
+    font-size: var(--font-size-4xl);
+    font-weight: 500;
+    color: var(--color-700);
+    text-decoration: underline;
 }
